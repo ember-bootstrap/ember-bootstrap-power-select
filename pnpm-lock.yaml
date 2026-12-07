@@ -67,8 +67,8 @@ importers:
         specifier: 2.13.1
         version: 2.13.1(supports-color@10.2.2)(webpack@5.112.2(clean-css@5.3.3)(postcss@8.5.32)(uglify-js@3.19.3))
       ember-basic-dropdown:
-        specifier: 9.0.1
-        version: 9.0.1(@babel/core@7.29.7(supports-color@10.2.2))(@ember/test-helpers@5.5.2(@babel/core@7.29.7(supports-color@10.2.2)))(@embroider/macros@1.21.4(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(@glimmer/component@2.2.1)
+        specifier: 9.1.0
+        version: 9.1.0(@babel/core@7.29.7(supports-color@10.2.2))(@ember/test-helpers@5.5.2(@babel/core@7.29.7(supports-color@10.2.2)))(@embroider/macros@1.21.4(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(@glimmer/component@2.2.1)(supports-color@10.2.2)
       ember-bootstrap:
         specifier: 6.7.0
         version: 6.7.0(@babel/core@7.29.7(supports-color@10.2.2))(@glimmer/component@2.2.1)(@glimmer/tracking@1.1.2)(ember-modifier@4.3.0(@babel/core@7.29.7(supports-color@10.2.2)))(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)(supports-color@10.2.2))(supports-color@10.2.2)(webpack@5.112.2(clean-css@5.3.3)(postcss@8.5.32)(uglify-js@3.19.3))
@@ -104,7 +104,7 @@ importers:
         version: 9.0.3
       ember-power-select:
         specifier: 9.0.7
-        version: 9.0.7(@babel/core@7.29.7(supports-color@10.2.2))(@ember/test-helpers@5.5.2(@babel/core@7.29.7(supports-color@10.2.2)))(@glimmer/component@2.2.1)(ember-basic-dropdown@9.0.1(@babel/core@7.29.7(supports-color@10.2.2))(@ember/test-helpers@5.5.2(@babel/core@7.29.7(supports-color@10.2.2)))(@embroider/macros@1.21.4(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(@glimmer/component@2.2.1))(ember-concurrency@5.3.0(@babel/core@7.29.7(supports-color@10.2.2)))(supports-color@10.2.2)
+        version: 9.0.7(@babel/core@7.29.7(supports-color@10.2.2))(@ember/test-helpers@5.5.2(@babel/core@7.29.7(supports-color@10.2.2)))(@glimmer/component@2.2.1)(ember-basic-dropdown@9.1.0(@babel/core@7.29.7(supports-color@10.2.2))(@ember/test-helpers@5.5.2(@babel/core@7.29.7(supports-color@10.2.2)))(@embroider/macros@1.21.4(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(@glimmer/component@2.2.1)(supports-color@10.2.2))(ember-concurrency@5.3.0(@babel/core@7.29.7(supports-color@10.2.2)))(supports-color@10.2.2)
       ember-qunit:
         specifier: 9.2.1
         version: 9.2.1(@ember/test-helpers@5.5.2(@babel/core@7.29.7(supports-color@10.2.2)))(qunit@3.0.0)
@@ -2789,8 +2789,8 @@ packages:
     resolution: {integrity: sha512-MjxJK2nfCJmmQI/rju2TrycmAa1AxmTarfvygbcrrgW0s4WeZHtbGXCO2z1lW9wfrShqeTo/o+3Mgk+9xcDTWg==}
     engines: {node: 12.* || 14.* || >= 16}
 
-  ember-basic-dropdown@9.0.1:
-    resolution: {integrity: sha512-sjgyXVk4k0DnjVP53b7tSXiofon6E+fZD/ibIf5kEY6g1A0dn3HSL0RjKZRBmnYCLgS7Sq0BnwGieMyyy/igYw==}
+  ember-basic-dropdown@9.1.0:
+    resolution: {integrity: sha512-1HVq8RGsb2e2kivp/gUr1xZwrEexfItMq1tnuC2kl5icNribWgULXpmlnxrRv/TDwn3cDrxaI4ss6C2IFo1whg==}
     peerDependencies:
       '@ember/test-helpers': ^5.7.0
       '@embroider/macros': ^1.21.3
@@ -9267,19 +9267,21 @@ snapshots:
       - supports-color
       - webpack
 
-  ember-basic-dropdown@9.0.1(@babel/core@7.29.7(supports-color@10.2.2))(@ember/test-helpers@5.5.2(@babel/core@7.29.7(supports-color@10.2.2)))(@embroider/macros@1.21.4(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(@glimmer/component@2.2.1):
+  ember-basic-dropdown@9.1.0(@babel/core@7.29.7(supports-color@10.2.2))(@ember/test-helpers@5.5.2(@babel/core@7.29.7(supports-color@10.2.2)))(@embroider/macros@1.21.4(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(@glimmer/component@2.2.1)(supports-color@10.2.2):
     dependencies:
       '@ember/test-helpers': 5.5.2(@babel/core@7.29.7(supports-color@10.2.2))
       '@embroider/addon-shim': 1.11.0
       '@embroider/macros': 1.21.4(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2)
       '@glimmer/component': 2.2.1
       decorator-transforms: 2.4.0(@babel/core@7.29.7(supports-color@10.2.2))
-      ember-element-helper: 0.8.8
+      ember-element-helper: 1.0.0(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2)
       ember-modifier: 4.3.0(@babel/core@7.29.7(supports-color@10.2.2))
       ember-style-modifier: 4.6.0(@babel/core@7.29.7(supports-color@10.2.2))
       ember-truth-helpers: 5.0.0
     transitivePeerDependencies:
       - '@babel/core'
+      - '@glint/template'
+      - supports-color
 
   ember-bootstrap@6.7.0(@babel/core@7.29.7(supports-color@10.2.2))(@glimmer/component@2.2.1)(@glimmer/tracking@1.1.2)(ember-modifier@4.3.0(@babel/core@7.29.7(supports-color@10.2.2)))(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)(supports-color@10.2.2))(supports-color@10.2.2)(webpack@5.112.2(clean-css@5.3.3)(postcss@8.5.32)(uglify-js@3.19.3)):
     dependencies:
@@ -9799,13 +9801,13 @@ snapshots:
       - supports-color
       - webpack
 
-  ember-power-select@9.0.7(@babel/core@7.29.7(supports-color@10.2.2))(@ember/test-helpers@5.5.2(@babel/core@7.29.7(supports-color@10.2.2)))(@glimmer/component@2.2.1)(ember-basic-dropdown@9.0.1(@babel/core@7.29.7(supports-color@10.2.2))(@ember/test-helpers@5.5.2(@babel/core@7.29.7(supports-color@10.2.2)))(@embroider/macros@1.21.4(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(@glimmer/component@2.2.1))(ember-concurrency@5.3.0(@babel/core@7.29.7(supports-color@10.2.2)))(supports-color@10.2.2):
+  ember-power-select@9.0.7(@babel/core@7.29.7(supports-color@10.2.2))(@ember/test-helpers@5.5.2(@babel/core@7.29.7(supports-color@10.2.2)))(@glimmer/component@2.2.1)(ember-basic-dropdown@9.1.0(@babel/core@7.29.7(supports-color@10.2.2))(@ember/test-helpers@5.5.2(@babel/core@7.29.7(supports-color@10.2.2)))(@embroider/macros@1.21.4(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(@glimmer/component@2.2.1)(supports-color@10.2.2))(ember-concurrency@5.3.0(@babel/core@7.29.7(supports-color@10.2.2)))(supports-color@10.2.2):
     dependencies:
       '@ember/test-helpers': 5.5.2(@babel/core@7.29.7(supports-color@10.2.2))
       '@embroider/addon-shim': 1.11.0
       '@glimmer/component': 2.2.1
       decorator-transforms: 2.4.0(@babel/core@7.29.7(supports-color@10.2.2))
-      ember-basic-dropdown: 9.0.1(@babel/core@7.29.7(supports-color@10.2.2))(@ember/test-helpers@5.5.2(@babel/core@7.29.7(supports-color@10.2.2)))(@embroider/macros@1.21.4(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(@glimmer/component@2.2.1)
+      ember-basic-dropdown: 9.1.0(@babel/core@7.29.7(supports-color@10.2.2))(@ember/test-helpers@5.5.2(@babel/core@7.29.7(supports-color@10.2.2)))(@embroider/macros@1.21.4(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(@glimmer/component@2.2.1)(supports-color@10.2.2)
       ember-concurrency: 5.3.0(@babel/core@7.29.7(supports-color@10.2.2))
       ember-element-helper: 1.0.0(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2)
       ember-modifier: 4.3.0(@babel/core@7.29.7(supports-color@10.2.2))
