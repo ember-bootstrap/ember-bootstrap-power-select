@@ -109,8 +109,8 @@ importers:
         specifier: 9.2.1
         version: 9.2.1(@ember/test-helpers@5.5.2(@babel/core@7.29.7(supports-color@10.2.2)))(qunit@3.0.0)
       ember-resolver:
-        specifier: 13.2.0
-        version: 13.2.0
+        specifier: 13.3.0
+        version: 13.3.0
       ember-source:
         specifier: 6.12.1
         version: 6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)(supports-color@10.2.2)
@@ -3000,8 +3000,8 @@ packages:
     resolution: {integrity: sha512-jbjOQWs+eN4bETCCSfxtN4vdgSVYrV0YQaVrao/C0d0JOafN0x2dljevW/OaV5px1m4yRBdeuqtxHTwahWPXdg==}
     engines: {node: 20.* || >= 22}
 
-  ember-resolver@13.2.0:
-    resolution: {integrity: sha512-A+BffoSKC0ngiczbgaz/IOY66ovZVRRHHIDDi+d7so5i0By8xuB4nXgZZ6Dv3u/3WwoUyixgUvb0xTUO+MtupA==}
+  ember-resolver@13.3.0:
+    resolution: {integrity: sha512-UbZJWf81XFmiGJGDpTV3R0mCdcJ88bMoPXdgbRrFK+pdnfAnLAb49XQjYFdmEotYTBjCTL9/2DdUltbqex/88w==}
 
   ember-rfc176-data@0.3.18:
     resolution: {integrity: sha512-JtuLoYGSjay1W3MQAxt3eINWXNYYQliK90tLwtb8aeCuQK8zKGCRbBodVIrkcTqshULMnRuTOS6t1P7oQk3g6Q==}
@@ -9860,7 +9860,7 @@ snapshots:
     transitivePeerDependencies:
       - '@babel/core'
 
-  ember-resolver@13.2.0: {}
+  ember-resolver@13.3.0: {}
 
   ember-rfc176-data@0.3.18: {}
 
