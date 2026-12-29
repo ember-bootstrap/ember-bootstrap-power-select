@@ -1,5 +1,16 @@
 # Changelog
 
+## Release (2026-12-29)
+
+* ember-bootstrap-power-select 7.0.1 (patch)
+
+#### :bug: Bug Fix
+* `ember-bootstrap-power-select`
+  * [#560](https://github.com/ember-bootstrap/ember-bootstrap-power-select/pull/560) Remove usage of undeclared `ensure-safe-component` helper ([@jelhan](https://github.com/jelhan))
+
+#### Committers: 1
+- Jeldrik Hanschke ([@jelhan](https://github.com/jelhan))
+
 ## Release (2026-10-03)
 
 * ember-bootstrap-power-select 7.0.0 (major)
