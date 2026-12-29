@@ -60,7 +60,7 @@ import { PowerSelectControl } from "ember-bootstrap-power-select";
       @property="foo"
       @label="Choose"
       @options={{options}}
-      @optionsLabelPath="title"
+      @optionLabelPath="title"
     />
   </BsForm>
 </template>
@@ -117,7 +117,7 @@ import { PowerSelectControl } from "ember-bootstrap-power-select";
       @property="foo"
       @label="Choose"
       @options={{options}}
-      @optionsLabelPath="title"
+      @optionLabelPath="title"
       as |el|
     >
       <el.control @multiple={{true}} />
