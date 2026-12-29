@@ -30,8 +30,7 @@ forms.
 
 ## Usage
 
-This addon provides the control components `PowerSelectControl` and `PowerSelectMultipleControl` to be used as
-`@controlComponent` in a `<BsForm>`. Use the `@options` argument to set the available options.
+This addon provides the control component `PowerSelectControl` to be used as `@controlComponent` in a `<BsForm>`. Use the `@options` argument to set the available options.
 
 ```gjs
 import { PowerSelectControl } from "ember-bootstrap-power-select";
