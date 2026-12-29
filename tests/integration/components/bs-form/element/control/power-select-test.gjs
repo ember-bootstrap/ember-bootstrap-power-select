@@ -9,8 +9,7 @@ import {
 } from '@ember/test-helpers';
 import BsForm from 'ember-bootstrap/components/bs-form';
 import { clickTrigger } from 'ember-power-select/test-support/helpers';
-import { PowerSelectControl } from 'ember-bootstrap-power-select';
-import { dependencySatisfies } from '@embroider/macros';
+import { PowerSelectControl } from '#src/index.js';
 
 module(
   'Integration | Component | bs form/element/control/power select',
@@ -101,32 +100,32 @@ module(
       assert.strictEqual(this.model.prop, 'bar');
     });
 
-    test.if(
-      'it support @controlType syntax',
-      !dependencySatisfies('@embroider/core', '*'),
-      async function (assert) {
-        const self = this;
-        await render(
-          <template>
-            <BsForm @model={{self.model}} as |form|>
-              <form.element
-                @controlType="power-select"
-                @property="prop"
-                @options={{self.options}}
-              />
-            </BsForm>
-          </template>,
-        );
-        assert.dom('.ember-power-select-trigger').exists({ count: 1 });
-        assert.dom('.ember-power-select-selected-item').hasText('foo');
-        await clickTrigger();
-        assert.dom('.ember-power-select-option').exists({ count: 2 });
-        assert.dom(findAll('.ember-power-select-option')[0]).hasText('foo');
-        assert.dom(findAll('.ember-power-select-option')[1]).hasText('bar');
-        await click(findAll('.ember-power-select-option')[1]);
-        assert.strictEqual(this.model.prop, 'bar');
-      },
-    );
+    test('it support @controlType syntax', async function (assert) {
+      const self = this;
+      this.owner.register(
+        'component:bs-form/element/control/power-select',
+        PowerSelectControl,
+      );
+      await render(
+        <template>
+          <BsForm @model={{self.model}} as |form|>
+            <form.element
+              @controlType="power-select"
+              @property="prop"
+              @options={{self.options}}
+            />
+          </BsForm>
+        </template>,
+      );
+      assert.dom('.ember-power-select-trigger').exists({ count: 1 });
+      assert.dom('.ember-power-select-selected-item').hasText('foo');
+      await clickTrigger();
+      assert.dom('.ember-power-select-option').exists({ count: 2 });
+      assert.dom(findAll('.ember-power-select-option')[0]).hasText('foo');
+      assert.dom(findAll('.ember-power-select-option')[1]).hasText('bar');
+      await click(findAll('.ember-power-select-option')[1]);
+      assert.strictEqual(this.model.prop, 'bar');
+    });
 
     test('it can disable select', async function (assert) {
       const self = this;
