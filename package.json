@@ -62,7 +62,7 @@
     "babel-plugin-ember-template-compilation": "4.0.2",
     "bootstrap": "5.3.9",
     "concurrently": "10.1.0",
-    "ember-auto-import": "2.13.1",
+    "ember-auto-import": "2.13.2",
     "ember-basic-dropdown": "9.1.0",
     "ember-bootstrap": "6.7.0",
     "ember-cli": "7.4.0",
