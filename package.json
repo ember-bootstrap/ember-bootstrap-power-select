@@ -10,91 +10,89 @@
   "repository": "https://github.com/ember-bootstrap/ember-bootstrap-power-select.git",
   "license": "MIT",
   "author": "Simon Ihmig <ihmig@kaliber5.de>",
-  "directories": {
-    "doc": "doc",
-    "test": "tests"
+  "imports": {
+    "#src/*": "./src/*"
   },
+  "exports": {
+    ".": {
+      "default": "./dist/index.js"
+    },
+    "./addon-main.js": "./addon-main.cjs",
+    "./*": {
+      "default": "./dist/*.js"
+    }
+  },
+  "files": [
+    "addon-main.cjs",
+    "dist",
+    "src"
+  ],
   "scripts": {
-    "build": "ember build --environment=production",
+    "build": "rollup --config",
     "format": "prettier . --cache --write",
     "lint": "concurrently \"pnpm:lint:*(!fix)\" --names \"lint:\" --prefixColors auto",
-    "lint:css": "stylelint \"**/*.css\"",
-    "lint:css:fix": "concurrently \"pnpm:lint:css -- --fix\"",
-    "lint:fix": "concurrently \"pnpm:lint:*:fix\" --names \"fix:\" --prefixColors auto && pnpm format",
+    "lint:fix": "concurrently \"pnpm:lint:*:fix\" --names \"fix:\" --prefixColors auto && pnpm run format",
     "lint:format": "prettier . --cache --check",
-    "lint:hbs": "ember-template-lint .",
-    "lint:hbs:fix": "ember-template-lint . --fix",
     "lint:js": "eslint . --cache",
     "lint:js:fix": "eslint . --fix",
-    "start": "ember server",
-    "test": "concurrently \"pnpm:lint\" \"pnpm:test:*\" --names \"lint,test:\" --prefixColors auto",
-    "test:ember": "ember test",
-    "test:ember-compatibility": "ember try:each"
+    "lint:publish": "pnpm build && publint run --level error",
+    "prepack": "rollup --config",
+    "start": "vite dev",
+    "test": "vite build --mode=development --out-dir dist-tests && testem --file testem.cjs ci --port 0"
   },
   "dependencies": {
-    "@babel/core": "^7.29.0",
-    "chalk": "^6.0.0",
-    "ember-cli-babel": "^8.3.1",
-    "ember-cli-build-config-editor": "^0.5.0",
-    "ember-cli-htmlbars": "^7.0.1",
-    "ember-template-imports": "^4.4.0"
+    "@embroider/addon-shim": "^1.11.0",
+    "decorator-transforms": "^2.4.0"
   },
   "devDependencies": {
+    "@babel/core": "7.29.21",
     "@babel/eslint-parser": "7.29.20",
-    "@babel/plugin-proposal-decorators": "7.29.17",
+    "@babel/runtime": "7.29.20",
     "@ember/optional-features": "3.0.0",
     "@ember/test-helpers": "5.5.2",
+    "@embroider/addon-dev": "8.7.0",
+    "@embroider/compat": "4.1.30",
+    "@embroider/core": "4.6.11",
     "@embroider/macros": "1.21.4",
-    "@embroider/test-setup": "4.0.0",
+    "@embroider/vite": "1.8.6",
     "@eslint/js": "9.39.5",
     "@glimmer/component": "2.2.1",
     "@glimmer/tracking": "1.1.2",
+    "@rollup/plugin-babel": "7.2.1",
+    "babel-plugin-ember-template-compilation": "4.0.2",
     "bootstrap": "5.3.9",
-    "broccoli-asset-rev": "3.0.0",
     "concurrently": "10.1.0",
     "ember-auto-import": "2.13.1",
     "ember-basic-dropdown": "9.1.0",
     "ember-bootstrap": "6.7.0",
     "ember-cli": "7.4.0",
-    "ember-cli-clean-css": "3.0.0",
-    "ember-cli-dependency-checker": "3.4.0",
-    "ember-cli-deprecation-workflow": "4.0.1",
-    "ember-cli-inject-live-reload": "2.1.0",
-    "ember-cli-sri": "2.1.1",
-    "ember-cli-terser": "4.0.2",
     "ember-concurrency": "5.3.1",
-    "ember-load-initializers": "3.0.1",
+    "ember-modifier": "4.3.0",
     "ember-page-title": "9.1.0",
     "ember-power-select": "9.0.7",
     "ember-qunit": "9.2.2",
-    "ember-resolver": "13.3.0",
     "ember-source": "6.12.1",
-    "ember-source-channel-url": "3.0.0",
-    "ember-template-lint": "7.9.4",
-    "ember-try": "4.0.0",
+    "ember-strict-application-resolver": "0.2.0",
     "eslint": "9.39.5",
     "eslint-config-prettier": "10.2.0",
-    "eslint-plugin-ember": "13.9.1",
+    "eslint-plugin-ember": "13.12.0",
+    "eslint-plugin-import-x": "4.20.5",
     "eslint-plugin-n": "18.5.0",
-    "eslint-plugin-qunit": "8.2.6",
     "globals": "17.14.0",
-    "loader.js": "4.7.0",
     "prettier": "3.9.10",
     "prettier-plugin-ember-template-tag": "2.1.8",
+    "publint": "0.3.25",
     "qunit": "3.0.0",
     "qunit-dom": "3.6.0",
     "release-plan": "0.20.1",
-    "stylelint": "17.16.0",
-    "stylelint-config-standard": "40.0.0",
-    "webpack": "5.112.2"
+    "rollup": "4.71.1",
+    "testem": "3.21.5",
+    "vite": "8.4.6"
   },
   "peerDependencies": {
     "ember-bootstrap": ">=5",
     "ember-power-select": ">= 8.11",
     "ember-source": ">= 4.12"
-  },
-  "engines": {
-    "node": "22.* || 24.* || >= 26"
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.org"
@@ -103,6 +101,11 @@
     "edition": "octane"
   },
   "ember-addon": {
-    "configPath": "tests/dummy/config"
+    "version": 2,
+    "type": "addon",
+    "main": "addon-main.cjs",
+    "app-js": {
+      "./components/bs-form/element/control/power-select.js": "./dist/_app_/components/bs-form/element/control/power-select.js"
+    }
   }
 }
