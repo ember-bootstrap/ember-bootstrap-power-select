@@ -66,7 +66,7 @@ const PowerSelectControl = <template>
       @triggerComponent={{@triggerComponent}}
       @triggerId={{@triggerId}}
       @triggerRole={{@triggerRole}}
-      @typeAheadMatcher={{@typeAheadMatcher}}
+      @typeAheadOptionMatcher={{@typeAheadOptionMatcher}}
       @verticalPosition={{@verticalPosition}}
       ...attributes
       as |item select|
