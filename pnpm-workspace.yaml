@@ -1,2 +1,6 @@
 allowBuilds:
   core-js: false
+overrides:
+  # ember-ref-bucket v5 is a dependency of Ember Bootstrap v6. It depends on
+  # ember-cli-htmlbars v6, which does not support Ember v7.
+  "ember-ref-bucket@5>ember-cli-htmlbars": ^7.0.1

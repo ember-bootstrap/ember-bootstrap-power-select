@@ -15,6 +15,20 @@ forms.
 - Ember CLI v4.12 or above
 - Node.js v22 or above
 
+### Ember.js v7
+
+Ember Bootstrap v6 depends on `ember-ref-bucket` v5, which pulls in a version of
+`ember-cli-htmlbars` that does not support Ember.js v7. Until Ember Bootstrap
+updates that dependency, you need to override it in your app. With pnpm, add this
+to your `pnpm-workspace.yaml`:
+
+```yaml
+overrides:
+  "ember-ref-bucket@5>ember-cli-htmlbars": ^7.0.1
+```
+
+Also make sure that `ember-popper-modifier` resolves to v4.2.0 or above.
+
 ## Installation
 
 1. Install Ember Power Select and configure it to use the Bootstrap theme.

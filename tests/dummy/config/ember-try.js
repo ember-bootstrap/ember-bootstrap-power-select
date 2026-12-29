@@ -3,6 +3,15 @@
 const getChannelURL = require('ember-source-channel-url');
 const { embroiderSafe, embroiderOptimized } = require('@embroider/test-setup');
 
+// @embroider/test-setup uses Embroider v3, which does not support Ember v7.
+const embroiderEmberVersion = {
+  npm: {
+    devDependencies: {
+      'ember-source': '~6.12.0',
+    },
+  },
+};
+
 module.exports = async function () {
   return {
     packageManager: 'pnpm',
@@ -55,8 +64,8 @@ module.exports = async function () {
           },
         },
       },
-      embroiderSafe(),
-      embroiderOptimized(),
+      embroiderSafe(embroiderEmberVersion),
+      embroiderOptimized(embroiderEmberVersion),
     ],
   };
 };

@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  ember-ref-bucket@5>ember-cli-htmlbars: ^7.0.1
+
 importers:
 
   .:
@@ -22,7 +25,7 @@ importers:
         version: 0.5.1
       ember-cli-htmlbars:
         specifier: ^7.0.1
-        version: 7.0.1(@babel/core@7.29.7(supports-color@10.2.2))(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)(supports-color@10.2.2))(supports-color@10.2.2)
+        version: 7.0.1(@babel/core@7.29.7(supports-color@10.2.2))(ember-source@7.5.0(@glimmer/component@2.2.1)(supports-color@10.2.2))(supports-color@10.2.2)
       ember-template-imports:
         specifier: ^4.4.0
         version: 4.4.0(supports-color@10.2.2)
@@ -71,7 +74,7 @@ importers:
         version: 9.1.0(@babel/core@7.29.7(supports-color@10.2.2))(@ember/test-helpers@5.5.2(@babel/core@7.29.7(supports-color@10.2.2)))(@embroider/macros@1.21.4(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(@glimmer/component@2.2.1)(supports-color@10.2.2)
       ember-bootstrap:
         specifier: 6.7.0
-        version: 6.7.0(@babel/core@7.29.7(supports-color@10.2.2))(@glimmer/component@2.2.1)(@glimmer/tracking@1.1.2)(ember-modifier@4.3.0(@babel/core@7.29.7(supports-color@10.2.2)))(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)(supports-color@10.2.2))(supports-color@10.2.2)(webpack@5.112.2(clean-css@5.3.3)(postcss@8.5.32)(uglify-js@3.19.3))
+        version: 6.7.0(@babel/core@7.29.7(supports-color@10.2.2))(@glimmer/component@2.2.1)(@glimmer/tracking@1.1.2)(ember-modifier@4.3.0(@babel/core@7.29.7(supports-color@10.2.2)))(ember-source@7.5.0(@glimmer/component@2.2.1)(supports-color@10.2.2))(supports-color@10.2.2)(webpack@5.112.2(clean-css@5.3.3)(postcss@8.5.32)(uglify-js@3.19.3))
       ember-cli:
         specifier: 7.4.0
         version: 7.4.0(@babel/core@7.29.7(supports-color@10.2.2))(@types/node@26.6.6)(debug@4.4.3(supports-color@10.2.2))(ejs@3.1.10)(handlebars@4.7.10)(supports-color@10.2.2)(underscore@1.13.8)
@@ -98,7 +101,7 @@ importers:
         version: 5.3.1
       ember-load-initializers:
         specifier: 3.0.1
-        version: 3.0.1(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)(supports-color@10.2.2))
+        version: 3.0.1(ember-source@7.5.0(@glimmer/component@2.2.1)(supports-color@10.2.2))
       ember-page-title:
         specifier: 9.1.0
         version: 9.1.0
@@ -112,8 +115,8 @@ importers:
         specifier: 13.3.0
         version: 13.3.0
       ember-source:
-        specifier: 6.12.1
-        version: 6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)(supports-color@10.2.2)
+        specifier: 7.5.0
+        version: 7.5.0(@glimmer/component@2.2.1)(supports-color@10.2.2)
       ember-source-channel-url:
         specifier: 3.0.0
         version: 3.0.0
@@ -2831,10 +2834,6 @@ packages:
   ember-cli-get-component-path-option@1.0.0:
     resolution: {integrity: sha512-k47TDwcJ2zPideBCZE8sCiShSxQSpebY2BHcX2DdipMmBox5gsfyVrbKJWIHeSTTKyEUgmBIvQkqTOozEziCZA==}
 
-  ember-cli-htmlbars@6.3.0:
-    resolution: {integrity: sha512-N9Y80oZfcfWLsqickMfRd9YByVcTGyhYRnYQ2XVPVrp6jyUyOeRWmEAPh7ERSXpp8Ws4hr/JB9QVQrn/yZa+Ag==}
-    engines: {node: 12.* || 14.* || >= 16}
-
   ember-cli-htmlbars@7.0.1:
     resolution: {integrity: sha512-bNVAwTvBOmk7KjGCN0Vq81w8FAWQ1zXwCS1CUUHTeWdcFypRsv0qUEkTtwxho4H3BYaoqMCXPS45Js9WWtEXYw==}
     engines: {node: '>= 20'}
@@ -2961,9 +2960,9 @@ packages:
   ember-page-title@9.1.0:
     resolution: {integrity: sha512-+zBVORfzjnF8eNZ2kesVAV9+LaqIOvFDRK102c7jhpgM1oi3kbKRVh33+fRmF3tOFnWXwxbSiRfOgHS4rpMw+Q==}
 
-  ember-popper-modifier@4.1.1:
-    resolution: {integrity: sha512-HntWV/ICZZ8qcAnw4HOwEieDekVZiMaG2HvEJj+g8VDGly1EJDItJ1uANZiYpf0vrBFP70VEroI1IhvCD6yx1A==}
-    engines: {node: 18.* || >= 20}
+  ember-popper-modifier@4.2.1:
+    resolution: {integrity: sha512-h9dcO6Y57LKHKy8uc9sBgQQdKQ4BD2RA3xdcrykKyXaVDcyj/r+7bkaeAwI2Q+4Y5fkfNrs2FoMfJJie1qKYsg==}
+    engines: {node: '>= 20.19'}
     peerDependencies:
       ember-source: '>= 4.8.0'
 
@@ -3004,8 +3003,8 @@ packages:
     engines: {node: 10.* || 12.* || >= 14}
     hasBin: true
 
-  ember-source@6.12.1:
-    resolution: {integrity: sha512-ieVPMsnLF5165QT+awrc3pnzqF2RH/pLStevXwibaDY0YevgvVMHYl4ymEAdM2rX2sFbuIj44u4JCjviQgVF2Q==}
+  ember-source@7.5.0:
+    resolution: {integrity: sha512-Fbyk2KhEk53tRnV/sIvwhdyOQv7PhZVjO6HUqB8sd2y9TrD4oI6OG5V1ZDCBYECnJWmIxAATVUah1XfTg2HeUg==}
     engines: {node: '>= 20.19'}
     peerDependencies:
       '@glimmer/component': '>= 1.1.2'
@@ -3624,10 +3623,12 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@13.0.7:
     resolution: {integrity: sha512-wfsFgXQ8A3SEI9XGf7Nl3Y9l7ffSrGh7SUCT7vU/2CzYPep9kjxAn1S40F9OPKxAMGCVl7HtNlJhrCJUeUq83g==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@5.0.15:
     resolution: {integrity: sha512-c9IPMazfRITpmAAKi22dK1VKxGDX9ehhqfABDriL/lzO92xcUKEJPQHrVA/2YHSNFB4iFlykVmWvwo48nr3OxA==}
@@ -5299,13 +5300,6 @@ packages:
     resolution: {integrity: sha512-nLTrUKm2UyiL7rlhapu/Zl45FwNgkZGaCpZbIHajDYgwlJCOzLSk+cIPAnsEqV955GjILJnKbdQC1nVPz+gAYQ==}
     engines: {node: '>= 18'}
 
-  router_js@8.0.6:
-    resolution: {integrity: sha512-AjGxRDIpTGoAG8admFmvP/cxn1AlwwuosCclMU4R5oGHGt7ER0XtB3l9O04ToBDdPe4ivM/YcLopgBEpJssJ/Q==}
-    engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
-    peerDependencies:
-      route-recognizer: ^0.3.4
-      rsvp: ^4.8.5
-
   rsvp@3.2.1:
     resolution: {integrity: sha512-Rf4YVNYpKjZ6ASAmibcwTNciQ5Co5Ztq6iZPEykHpkoflnD/K5ryE/rHehFsTm4NJj8nKDhbi3eKBWGogmNnkg==}
 
@@ -5473,9 +5467,6 @@ packages:
 
   silent-error@1.1.1:
     resolution: {integrity: sha512-n4iEKyNcg4v6/jpb3c0/iyH2G1nzUNl7Gpqtn/mHIJK9S/q/7MCfoO4rwVOoO59qPFIc0hVHvMbiOJ0NdtxKKw==}
-
-  simple-html-tokenizer@0.5.11:
-    resolution: {integrity: sha512-C2WEK/Z3HoSFbYq8tI7ni3eOo/NneSPRoPpcM7WdLjFOArFuyXEjAoCdOC3DgMfRyziZQ1hCNR4mrNdWEvD0og==}
 
   simple-html-tokenizer@1.0.0:
     resolution: {integrity: sha512-ydo9dHOcttfRxVWBglPk7jcBucsuva2zN+5SmUO5eXgUBlxFCZ9CwYEpF30ESzfKsckimVQE+GIbfsgM3mgSdQ==}
@@ -7224,13 +7215,13 @@ snapshots:
       - '@types/node'
       - supports-color
 
-  '@ember/render-modifiers@3.0.0(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@ember/render-modifiers@3.0.0(ember-source@7.5.0(@glimmer/component@2.2.1)(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@embroider/macros': 1.21.4(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2)
       ember-cli-babel: 8.3.2(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2)
       ember-modifier-manager-polyfill: 1.2.0(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2)
-      ember-source: 6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)(supports-color@10.2.2)
+      ember-source: 7.5.0(@glimmer/component@2.2.1)(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
 
@@ -7309,12 +7300,12 @@ snapshots:
       lodash: 4.18.1
       resolve: 1.22.13
 
-  '@embroider/util@1.13.5(@babel/core@7.29.7(supports-color@10.2.2))(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@embroider/util@1.13.5(@babel/core@7.29.7(supports-color@10.2.2))(ember-source@7.5.0(@glimmer/component@2.2.1)(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
       '@embroider/macros': 1.21.4(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2)
       broccoli-funnel: 3.0.8(supports-color@10.2.2)
       ember-cli-babel: 7.26.11(supports-color@10.2.2)
-      ember-source: 6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)(supports-color@10.2.2)
+      ember-source: 7.5.0(@glimmer/component@2.2.1)(supports-color@10.2.2)
     transitivePeerDependencies:
       - '@babel/core'
       - supports-color
@@ -9283,11 +9274,11 @@ snapshots:
       - '@glint/template'
       - supports-color
 
-  ember-bootstrap@6.7.0(@babel/core@7.29.7(supports-color@10.2.2))(@glimmer/component@2.2.1)(@glimmer/tracking@1.1.2)(ember-modifier@4.3.0(@babel/core@7.29.7(supports-color@10.2.2)))(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)(supports-color@10.2.2))(supports-color@10.2.2)(webpack@5.112.2(clean-css@5.3.3)(postcss@8.5.32)(uglify-js@3.19.3)):
+  ember-bootstrap@6.7.0(@babel/core@7.29.7(supports-color@10.2.2))(@glimmer/component@2.2.1)(@glimmer/tracking@1.1.2)(ember-modifier@4.3.0(@babel/core@7.29.7(supports-color@10.2.2)))(ember-source@7.5.0(@glimmer/component@2.2.1)(supports-color@10.2.2))(supports-color@10.2.2)(webpack@5.112.2(clean-css@5.3.3)(postcss@8.5.32)(uglify-js@3.19.3)):
     dependencies:
-      '@ember/render-modifiers': 3.0.0(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)(supports-color@10.2.2))(supports-color@10.2.2)
+      '@ember/render-modifiers': 3.0.0(ember-source@7.5.0(@glimmer/component@2.2.1)(supports-color@10.2.2))(supports-color@10.2.2)
       '@embroider/macros': 1.21.4(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2)
-      '@embroider/util': 1.13.5(@babel/core@7.29.7(supports-color@10.2.2))(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)(supports-color@10.2.2))(supports-color@10.2.2)
+      '@embroider/util': 1.13.5(@babel/core@7.29.7(supports-color@10.2.2))(ember-source@7.5.0(@glimmer/component@2.2.1)(supports-color@10.2.2))(supports-color@10.2.2)
       '@glimmer/component': 2.2.1
       '@glimmer/tracking': 1.1.2
       broccoli-debug: 0.6.5(supports-color@10.2.2)
@@ -9297,17 +9288,17 @@ snapshots:
       ember-auto-import: 2.13.1(supports-color@10.2.2)(webpack@5.112.2(clean-css@5.3.3)(postcss@8.5.32)(uglify-js@3.19.3))
       ember-cli-babel: 8.3.2(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2)
       ember-cli-build-config-editor: 0.5.1
-      ember-cli-htmlbars: 7.0.1(@babel/core@7.29.7(supports-color@10.2.2))(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)(supports-color@10.2.2))(supports-color@10.2.2)
+      ember-cli-htmlbars: 7.0.1(@babel/core@7.29.7(supports-color@10.2.2))(ember-source@7.5.0(@glimmer/component@2.2.1)(supports-color@10.2.2))(supports-color@10.2.2)
       ember-cli-version-checker: 5.1.2(supports-color@10.2.2)
       ember-concurrency: 4.0.6(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2)
       ember-element-helper: 0.8.8
       ember-focus-trap: 1.2.0(@babel/core@7.29.7(supports-color@10.2.2))
       ember-modifier: 4.3.0(@babel/core@7.29.7(supports-color@10.2.2))
       ember-on-helper: 0.1.0(supports-color@10.2.2)
-      ember-popper-modifier: 4.1.1(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)(supports-color@10.2.2))(supports-color@10.2.2)(webpack@5.112.2(clean-css@5.3.3)(postcss@8.5.32)(uglify-js@3.19.3))
-      ember-ref-bucket: 5.0.8(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2)(webpack@5.112.2(clean-css@5.3.3)(postcss@8.5.32)(uglify-js@3.19.3))
+      ember-popper-modifier: 4.2.1(ember-source@7.5.0(@glimmer/component@2.2.1)(supports-color@10.2.2))(supports-color@10.2.2)(webpack@5.112.2(clean-css@5.3.3)(postcss@8.5.32)(uglify-js@3.19.3))
+      ember-ref-bucket: 5.0.8(@babel/core@7.29.7(supports-color@10.2.2))(ember-source@7.5.0(@glimmer/component@2.2.1)(supports-color@10.2.2))(supports-color@10.2.2)(webpack@5.112.2(clean-css@5.3.3)(postcss@8.5.32)(uglify-js@3.19.3))
       ember-render-helpers: 2.0.0(@babel/core@7.29.7(supports-color@10.2.2))
-      ember-source: 6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)(supports-color@10.2.2)
+      ember-source: 7.5.0(@glimmer/component@2.2.1)(supports-color@10.2.2)
       ember-style-modifier: 4.6.0(@babel/core@7.29.7(supports-color@10.2.2))
       findup-sync: 5.0.0
       resolve: 1.22.13
@@ -9435,26 +9426,7 @@ snapshots:
 
   ember-cli-get-component-path-option@1.0.0: {}
 
-  ember-cli-htmlbars@6.3.0(supports-color@10.2.2):
-    dependencies:
-      '@ember/edition-utils': 1.2.0
-      babel-plugin-ember-template-compilation: 2.4.1
-      babel-plugin-htmlbars-inline-precompile: 5.3.1
-      broccoli-debug: 0.6.5(supports-color@10.2.2)
-      broccoli-persistent-filter: 3.1.3(supports-color@10.2.2)
-      broccoli-plugin: 4.0.7(supports-color@10.2.2)
-      ember-cli-version-checker: 5.1.2(supports-color@10.2.2)
-      fs-tree-diff: 2.0.1(supports-color@10.2.2)
-      hash-for-dep: 1.5.2(supports-color@10.2.2)
-      heimdalljs-logger: 0.1.10(supports-color@10.2.2)
-      js-string-escape: 1.0.1
-      semver: 7.8.5
-      silent-error: 1.1.1(supports-color@10.2.2)
-      walk-sync: 2.2.0
-    transitivePeerDependencies:
-      - supports-color
-
-  ember-cli-htmlbars@7.0.1(@babel/core@7.29.7(supports-color@10.2.2))(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)(supports-color@10.2.2))(supports-color@10.2.2):
+  ember-cli-htmlbars@7.0.1(@babel/core@7.29.7(supports-color@10.2.2))(ember-source@7.5.0(@glimmer/component@2.2.1)(supports-color@10.2.2))(supports-color@10.2.2):
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@ember/edition-utils': 1.2.0
@@ -9462,7 +9434,7 @@ snapshots:
       broccoli-debug: 0.6.5(supports-color@10.2.2)
       broccoli-persistent-filter: 3.1.3(supports-color@10.2.2)
       broccoli-plugin: 4.0.7(supports-color@10.2.2)
-      ember-source: 6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)(supports-color@10.2.2)
+      ember-source: 7.5.0(@glimmer/component@2.2.1)(supports-color@10.2.2)
       fs-tree-diff: 2.0.1(supports-color@10.2.2)
       heimdalljs-logger: 0.1.10(supports-color@10.2.2)
       js-string-escape: 1.0.1
@@ -9752,9 +9724,9 @@ snapshots:
     transitivePeerDependencies:
       - '@babel/core'
 
-  ember-load-initializers@3.0.1(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)(supports-color@10.2.2)):
+  ember-load-initializers@3.0.1(ember-source@7.5.0(@glimmer/component@2.2.1)(supports-color@10.2.2)):
     dependencies:
-      ember-source: 6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)(supports-color@10.2.2)
+      ember-source: 7.5.0(@glimmer/component@2.2.1)(supports-color@10.2.2)
 
   ember-modifier-manager-polyfill@1.2.0(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2):
     dependencies:
@@ -9783,15 +9755,16 @@ snapshots:
       '@embroider/addon-shim': 1.11.0
       '@simple-dom/document': 1.4.0
 
-  ember-popper-modifier@4.1.1(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)(supports-color@10.2.2))(supports-color@10.2.2)(webpack@5.112.2(clean-css@5.3.3)(postcss@8.5.32)(uglify-js@3.19.3)):
+  ember-popper-modifier@4.2.1(ember-source@7.5.0(@glimmer/component@2.2.1)(supports-color@10.2.2))(supports-color@10.2.2)(webpack@5.112.2(clean-css@5.3.3)(postcss@8.5.32)(uglify-js@3.19.3)):
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@popperjs/core': 2.11.8
       ember-auto-import: 2.13.1(supports-color@10.2.2)(webpack@5.112.2(clean-css@5.3.3)(postcss@8.5.32)(uglify-js@3.19.3))
       ember-cli-babel: 8.3.2(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2)
-      ember-cli-htmlbars: 6.3.0(supports-color@10.2.2)
+      ember-cli-htmlbars: 7.0.1(@babel/core@7.29.7(supports-color@10.2.2))(ember-source@7.5.0(@glimmer/component@2.2.1)(supports-color@10.2.2))(supports-color@10.2.2)
       ember-modifier: 4.3.0(@babel/core@7.29.7(supports-color@10.2.2))
-      ember-source: 6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)(supports-color@10.2.2)
+      ember-source: 7.5.0(@glimmer/component@2.2.1)(supports-color@10.2.2)
+      ember-template-imports: 4.4.0(supports-color@10.2.2)
     transitivePeerDependencies:
       - '@glint/template'
       - supports-color
@@ -9820,15 +9793,16 @@ snapshots:
       qunit: 3.0.0
       qunit-theme-ember: 1.0.0
 
-  ember-ref-bucket@5.0.8(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2)(webpack@5.112.2(clean-css@5.3.3)(postcss@8.5.32)(uglify-js@3.19.3)):
+  ember-ref-bucket@5.0.8(@babel/core@7.29.7(supports-color@10.2.2))(ember-source@7.5.0(@glimmer/component@2.2.1)(supports-color@10.2.2))(supports-color@10.2.2)(webpack@5.112.2(clean-css@5.3.3)(postcss@8.5.32)(uglify-js@3.19.3)):
     dependencies:
       ember-auto-import: 2.13.1(supports-color@10.2.2)(webpack@5.112.2(clean-css@5.3.3)(postcss@8.5.32)(uglify-js@3.19.3))
       ember-cli-babel: 7.26.11(supports-color@10.2.2)
-      ember-cli-htmlbars: 6.3.0(supports-color@10.2.2)
+      ember-cli-htmlbars: 7.0.1(@babel/core@7.29.7(supports-color@10.2.2))(ember-source@7.5.0(@glimmer/component@2.2.1)(supports-color@10.2.2))(supports-color@10.2.2)
       ember-modifier: 4.3.0(@babel/core@7.29.7(supports-color@10.2.2))
     transitivePeerDependencies:
       - '@babel/core'
       - '@glint/template'
+      - ember-source
       - supports-color
       - webpack
 
@@ -9845,8 +9819,8 @@ snapshots:
 
   ember-router-generator@2.0.0(supports-color@10.2.2):
     dependencies:
-      '@babel/parser': 7.29.12
-      '@babel/traverse': 7.29.12(supports-color@10.2.2)
+      '@babel/parser': 7.29.17
+      '@babel/traverse': 7.29.17(supports-color@10.2.2)
       recast: 0.18.10
     transitivePeerDependencies:
       - supports-color
@@ -9857,35 +9831,27 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)(supports-color@10.2.2):
+  ember-source@7.5.0(@glimmer/component@2.2.1)(supports-color@10.2.2):
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
-      '@ember/edition-utils': 1.2.0
       '@embroider/addon-shim': 1.11.0
       '@glimmer/component': 2.2.1
       '@simple-dom/interface': 1.4.0
       backburner.js: 2.8.0
       broccoli-file-creator: 2.1.1
-      broccoli-funnel: 3.0.8(supports-color@10.2.2)
-      broccoli-merge-trees: 4.2.0(supports-color@10.2.2)
       chalk: 4.1.2
-      ember-cli-babel: 8.3.2(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2)
       ember-cli-get-component-path-option: 1.0.0
-      ember-cli-is-package-missing: 1.0.0
       ember-cli-normalize-entity-name: 1.0.0(supports-color@10.2.2)
       ember-cli-path-utils: 1.0.0
       ember-cli-string-utils: 1.1.0
       ember-cli-typescript-blueprint-polyfill: 0.1.0(supports-color@10.2.2)
-      ember-cli-version-checker: 5.1.2(supports-color@10.2.2)
       ember-router-generator: 2.0.0(supports-color@10.2.2)
       inflection: 2.0.1
       route-recognizer: 0.3.4
-      router_js: 8.0.6(route-recognizer@0.3.4)(rsvp@4.8.5)
-      semver: 7.8.5
+      semver: 7.8.6
       silent-error: 1.1.1(supports-color@10.2.2)
-      simple-html-tokenizer: 0.5.11
+      simple-html-tokenizer: 1.0.0
     transitivePeerDependencies:
-      - rsvp
       - supports-color
 
   ember-style-modifier@4.6.0(@babel/core@7.29.7(supports-color@10.2.2)):
@@ -12279,7 +12245,7 @@ snapshots:
   remove-types@1.0.0(supports-color@10.2.2):
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
-      '@babel/plugin-syntax-decorators': 7.29.7(@babel/core@7.29.7(supports-color@10.2.2))
+      '@babel/plugin-syntax-decorators': 7.29.17(@babel/core@7.29.7(supports-color@10.2.2))
       '@babel/plugin-transform-typescript': 7.29.9(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2)
       prettier: 2.8.8
     transitivePeerDependencies:
@@ -12387,12 +12353,6 @@ snapshots:
       path-to-regexp: 8.4.2
     transitivePeerDependencies:
       - supports-color
-
-  router_js@8.0.6(route-recognizer@0.3.4)(rsvp@4.8.5):
-    dependencies:
-      '@glimmer/env': 0.1.7
-      route-recognizer: 0.3.4
-      rsvp: 4.8.5
 
   rsvp@3.2.1: {}
 
@@ -12589,8 +12549,6 @@ snapshots:
       debug: 2.6.9(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
-
-  simple-html-tokenizer@0.5.11: {}
 
   simple-html-tokenizer@1.0.0: {}
 
