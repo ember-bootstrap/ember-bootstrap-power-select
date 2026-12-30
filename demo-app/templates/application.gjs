@@ -3,7 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import pageTitle from 'ember-page-title/helpers/page-title';
 import BsForm from 'ember-bootstrap/components/bs-form';
 import BasicDropdownWormhole from 'ember-basic-dropdown/components/basic-dropdown-wormhole';
-import { PowerSelectControl } from '#src/index.js';
+import { PowerSelectControl } from '#src/index.ts';
 
 export default class Application extends Component {
   options = ['foo', 'bar'];

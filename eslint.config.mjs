@@ -23,10 +23,16 @@ import ember from 'eslint-plugin-ember/recommended';
 import { importX } from 'eslint-plugin-import-x';
 import n from 'eslint-plugin-n';
 import globals from 'globals';
+import ts from 'typescript-eslint';
 
 const esmParserOptions = {
   ecmaFeatures: { modules: true },
   ecmaVersion: 'latest',
+};
+
+const tsParserOptions = {
+  projectService: true,
+  tsconfigRootDir: import.meta.dirname,
 };
 
 export default defineConfig([
@@ -57,6 +63,32 @@ export default defineConfig([
       globals: {
         ...globals.browser,
       },
+    },
+  },
+  {
+    files: ['**/*.{ts,gts}'],
+    languageOptions: {
+      parser: ember.parser,
+      parserOptions: tsParserOptions,
+      globals: {
+        ...globals.browser,
+      },
+    },
+    extends: [
+      ...ts.configs.recommendedTypeChecked,
+      // https://github.com/ember-tooling/ember-eslint-parser/issues/122
+      {
+        ...ts.configs.eslintRecommended,
+        files: ['**/*.gts'],
+      },
+      ember.configs.gts,
+    ],
+  },
+  {
+    files: ['tests/**/*.gts'],
+    rules: {
+      // `<template>` has its own `this`, so tests need to alias the test context
+      '@typescript-eslint/no-this-alias': ['error', { allowedNames: ['self'] }],
     },
   },
   {

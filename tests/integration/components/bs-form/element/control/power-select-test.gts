@@ -6,24 +6,32 @@ import {
   find,
   findAll,
   triggerKeyEvent,
+  type TestContext,
 } from '@ember/test-helpers';
 import BsForm from 'ember-bootstrap/components/bs-form';
 import { clickTrigger } from 'ember-power-select/test-support/helpers';
-import { PowerSelectControl } from '#src/index.js';
+import { PowerSelectControl } from '#src/index.ts';
+
+interface Context extends TestContext {
+  model: { prop: unknown };
+  onKeydown: (select: unknown, event: KeyboardEvent) => boolean;
+  options: unknown[];
+  typeAheadOptionMatcher: (option: string | undefined, term: string) => number;
+}
 
 module(
   'Integration | Component | bs form/element/control/power select',
   function (hooks) {
     setupRenderingTest(hooks);
 
-    hooks.beforeEach(function () {
+    hooks.beforeEach(function (this: Context) {
       this.set('model', {
         prop: 'foo',
       });
       this.set('options', ['foo', 'bar']);
     });
 
-    test('it renders as blockless element', async function (assert) {
+    test('it renders as blockless element', async function (this: Context, assert) {
       const self = this;
       await render(
         <template>
@@ -42,11 +50,11 @@ module(
       assert.dom('.ember-power-select-option').exists({ count: 2 });
       assert.dom(findAll('.ember-power-select-option')[0]).hasText('foo');
       assert.dom(findAll('.ember-power-select-option')[1]).hasText('bar');
-      await click(findAll('.ember-power-select-option')[1]);
+      await click(findAll('.ember-power-select-option')[1]!);
       assert.strictEqual(this.model.prop, 'bar');
     });
 
-    test('it renders as blockless control component', async function (assert) {
+    test('it renders as blockless control component', async function (this: Context, assert) {
       const self = this;
       await render(
         <template>
@@ -68,11 +76,11 @@ module(
       assert.dom('.ember-power-select-option').exists({ count: 2 });
       assert.dom(findAll('.ember-power-select-option')[0]).hasText('foo');
       assert.dom(findAll('.ember-power-select-option')[1]).hasText('bar');
-      await click(findAll('.ember-power-select-option')[1]);
+      await click(findAll('.ember-power-select-option')[1]!);
       assert.strictEqual(this.model.prop, 'bar');
     });
 
-    test('it renders as block control component', async function (assert) {
+    test('it renders as block control component', async function (this: Context, assert) {
       const self = this;
       await render(
         <template>
@@ -96,11 +104,11 @@ module(
       assert.dom('.ember-power-select-option').exists({ count: 2 });
       assert.dom(findAll('.ember-power-select-option')[0]).hasText('foo');
       assert.dom(findAll('.ember-power-select-option')[1]).hasText('bar');
-      await click(findAll('.ember-power-select-option')[1]);
+      await click(findAll('.ember-power-select-option')[1]!);
       assert.strictEqual(this.model.prop, 'bar');
     });
 
-    test('it support @controlType syntax', async function (assert) {
+    test('it support @controlType syntax', async function (this: Context, assert) {
       const self = this;
       this.owner.register(
         'component:bs-form/element/control/power-select',
@@ -123,11 +131,11 @@ module(
       assert.dom('.ember-power-select-option').exists({ count: 2 });
       assert.dom(findAll('.ember-power-select-option')[0]).hasText('foo');
       assert.dom(findAll('.ember-power-select-option')[1]).hasText('bar');
-      await click(findAll('.ember-power-select-option')[1]);
+      await click(findAll('.ember-power-select-option')[1]!);
       assert.strictEqual(this.model.prop, 'bar');
     });
 
-    test('it can disable select', async function (assert) {
+    test('it can disable select', async function (this: Context, assert) {
       const self = this;
       await render(
         <template>
@@ -141,11 +149,11 @@ module(
         </template>,
       );
       assert.ok(
-        find('.ember-power-select-trigger').getAttribute('aria-disabled'),
+        find('.ember-power-select-trigger')!.getAttribute('aria-disabled'),
       );
     });
 
-    test('it can disable select in block mode', async function (assert) {
+    test('it can disable select in block mode', async function (this: Context, assert) {
       const self = this;
       await render(
         <template>
@@ -164,11 +172,11 @@ module(
         </template>,
       );
       assert.ok(
-        find('.ember-power-select-trigger').getAttribute('aria-disabled'),
+        find('.ember-power-select-trigger')!.getAttribute('aria-disabled'),
       );
     });
 
-    test('it can render array of objects with objectLabelPath', async function (assert) {
+    test('it can render array of objects with objectLabelPath', async function (this: Context, assert) {
       const self = this;
       this.set(
         'options',
@@ -195,14 +203,14 @@ module(
       assert.dom('.ember-power-select-option').exists({ count: 2 });
       assert.dom(findAll('.ember-power-select-option')[0]).hasText('foo');
       assert.dom(findAll('.ember-power-select-option')[1]).hasText('bar');
-      await click(findAll('.ember-power-select-option')[1]);
+      await click(findAll('.ember-power-select-option')[1]!);
       assert.strictEqual(this.model.prop, this.options[1]);
     });
 
-    test('it passes power-select options', async function (assert) {
+    test('it passes power-select options', async function (this: Context, assert) {
       const self = this;
-      let lastKeyPress = null;
-      this.set('onKeydown', function (select, event) {
+      let lastKeyPress: number | null = null;
+      this.set('onKeydown', function (_select: unknown, event: KeyboardEvent) {
         lastKeyPress = event.keyCode;
         return true;
       });
@@ -213,11 +221,11 @@ module(
               @controlComponent={{PowerSelectControl}}
               @property="prop2"
               @options={{self.options}}
-              @placeholder="something"
               as |el|
             >
               <el.control
                 @onKeydown={{self.onKeydown}}
+                @placeholder="something"
                 @searchEnabled={{false}}
                 @triggerClass="form-control"
               />
@@ -226,16 +234,17 @@ module(
         </template>,
       );
       assert.dom('.form-control').exists();
+      assert.dom('.ember-power-select-placeholder').hasText('something');
       await triggerKeyEvent('.form-control', 'keydown', 'X');
       assert.strictEqual(lastKeyPress, 88);
       await clickTrigger();
       assert.dom('.ember-power-select-search-input').doesNotExist();
     });
 
-    test('it passes @typeAheadOptionMatcher to power-select', async function (assert) {
+    test('it passes @typeAheadOptionMatcher to power-select', async function (this: Context, assert) {
       const self = this;
       // Matches on the last character, which the default matcher does not do.
-      this.set('typeAheadOptionMatcher', (option, term) =>
+      this.set('typeAheadOptionMatcher', (option: string, term: string) =>
         option.endsWith(term.toLowerCase()) ? 0 : -1,
       );
       await render(
@@ -258,7 +267,7 @@ module(
       assert.strictEqual(this.model.prop, 'bar');
     });
 
-    test('it passes HTML attributes', async function (assert) {
+    test('it passes HTML attributes', async function (this: Context, assert) {
       // HTML attributes are not applied to any element if `renderInPlace` is `false`
       await render(
         <template>

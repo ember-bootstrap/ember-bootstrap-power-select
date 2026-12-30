@@ -1,0 +1,12 @@
+/**
+ * This tsconfig is only used for generating the published declarations.
+ */
+{
+  "extends": "@ember/library-tsconfig",
+  "include": ["src/**/*"],
+  "compilerOptions": {
+    "rootDir": "./src",
+    "declarationDir": "./declarations",
+    "types": ["ember-source/types", "@glint/ember-tsc/types"]
+  }
+}
