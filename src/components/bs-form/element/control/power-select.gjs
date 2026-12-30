@@ -17,7 +17,6 @@ const PowerSelectControl = <template>
       @beforeOptionsComponent={{@beforeOptionsComponent}}
       @buildSelection={{@buildSelection}}
       @calculatePosition={{@calculatePosition}}
-      @class={{@class}}
       @closeOnSelect={{@closeOnSelect}}
       @defaultHighlighted={{@defaultHighlighted}}
       @destination={{@destination}}
