@@ -112,8 +112,8 @@ importers:
         specifier: 4.20.5
         version: 4.20.5(eslint@9.39.5(supports-color@11.0.0))(supports-color@11.0.0)
       eslint-plugin-n:
-        specifier: 18.5.0
-        version: 18.5.0(eslint@9.39.5(supports-color@11.0.0))
+        specifier: 18.6.0
+        version: 18.6.0(eslint@9.39.5(supports-color@11.0.0))
       globals:
         specifier: 17.14.0
         version: 17.14.0
@@ -3491,8 +3491,8 @@ packages:
       eslint-import-resolver-node:
         optional: true
 
-  eslint-plugin-n@18.5.0:
-    resolution: {integrity: sha512-M7uF6MTN/An+AXqvyIbXq7npJIZOkd5eKo8iMMvWrcDVNyZVdA6TF2lw01aKQfCEidRfpnR78GhAjZorlXNHiw==}
+  eslint-plugin-n@18.6.0:
+    resolution: {integrity: sha512-/UcgYfzZhQ6E/b/j4B9gMt6PotgTrF9lT/qMYnPzXYax5UR127J60I1BoF1R1Oa0Kq7LGhY0JUEm93JucJIbWA==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
     peerDependencies:
       eslint: '>=8.57.1'
@@ -10529,7 +10529,7 @@ snapshots:
   eslint-compat-utils@0.5.1(eslint@9.39.5(supports-color@11.0.0)):
     dependencies:
       eslint: 9.39.5(supports-color@11.0.0)
-      semver: 7.8.5
+      semver: 7.8.6
 
   eslint-config-prettier@10.2.0(eslint@9.39.5(supports-color@11.0.0)):
     dependencies:
@@ -10589,7 +10589,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-plugin-n@18.5.0(eslint@9.39.5(supports-color@11.0.0)):
+  eslint-plugin-n@18.6.0(eslint@9.39.5(supports-color@11.0.0)):
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@9.39.5(supports-color@11.0.0))
       enhanced-resolve: 5.26.0
@@ -10600,7 +10600,7 @@ snapshots:
       globrex: 0.1.2
       ignore: 5.3.2
       js-yaml: 5.5.0
-      semver: 7.8.5
+      semver: 7.8.6
 
   eslint-scope@5.1.1:
     dependencies:
