@@ -232,6 +232,32 @@ module(
       assert.dom('.ember-power-select-search-input').doesNotExist();
     });
 
+    test('it passes @typeAheadOptionMatcher to power-select', async function (assert) {
+      const self = this;
+      // Matches on the last character, which the default matcher does not do.
+      this.set('typeAheadOptionMatcher', (option, term) =>
+        option.endsWith(term.toLowerCase()) ? 0 : -1,
+      );
+      await render(
+        <template>
+          <BsForm @model={{self.model}} as |form|>
+            <form.element
+              @controlComponent={{PowerSelectControl}}
+              @property="prop"
+              @options={{self.options}}
+              as |el|
+            >
+              <el.control
+                @typeAheadOptionMatcher={{self.typeAheadOptionMatcher}}
+              />
+            </form.element>
+          </BsForm>
+        </template>,
+      );
+      await triggerKeyEvent('.ember-power-select-trigger', 'keydown', 'R');
+      assert.strictEqual(this.model.prop, 'bar');
+    });
+
     test('it passes HTML attributes', async function (assert) {
       // HTML attributes are not applied to any element if `renderInPlace` is `false`
       await render(
