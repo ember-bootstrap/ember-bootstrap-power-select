@@ -91,7 +91,7 @@
   },
   "peerDependencies": {
     "ember-bootstrap": ">=5",
-    "ember-power-select": ">= 8.11",
+    "ember-power-select": ">= 9",
     "ember-source": ">= 4.12"
   },
   "publishConfig": {
