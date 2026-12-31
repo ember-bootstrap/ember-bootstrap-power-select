@@ -72,6 +72,7 @@ export interface PowerSelectControlSignature<
 > {
   Element: PowerSelectSignature<T, IsMultiple, TExtra>['Element'];
   Args: Pick<PowerSelectArgs<T, IsMultiple, TExtra>, ForwardedArgs> & {
+    id?: string;
     optionLabelPath?: string;
     powerSelectComponent?: ComponentLike<
       PowerSelectSignature<T, IsMultiple, TExtra>
@@ -151,7 +152,7 @@ const PowerSelectControl: TOC<AnySignature> = <template>
       @tabindex={{@tabindex}}
       @triggerClass={{@triggerClass}}
       @triggerComponent={{@triggerComponent}}
-      @triggerId={{@triggerId}}
+      @triggerId={{if @triggerId @triggerId @id}}
       @triggerRole={{@triggerRole}}
       @typeAheadOptionMatcher={{@typeAheadOptionMatcher}}
       @verticalPosition={{@verticalPosition}}
