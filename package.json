@@ -52,7 +52,7 @@
   "devDependencies": {
     "@babel/core": "7.29.21",
     "@babel/eslint-parser": "7.29.20",
-    "@babel/plugin-transform-typescript": "7.29.9",
+    "@babel/plugin-transform-typescript": "7.29.20",
     "@babel/runtime": "7.29.20",
     "@ember/library-tsconfig": "3.0.0",
     "@ember/optional-features": "3.0.0",
