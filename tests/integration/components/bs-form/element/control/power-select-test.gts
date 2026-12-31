@@ -787,6 +787,29 @@ module(
         .exists({ count: 2 });
     });
 
+    test('it supports @resultCountMessage', async function (this: Context, assert) {
+      const self = this;
+      const resultCountMessage = (count: number) => `${count} Ergebnisse`;
+      await render(
+        <template>
+          <BsForm @model={{self.model}} as |form|>
+            <form.element
+              @controlComponent={{PowerSelectControl}}
+              @property="prop"
+              @options={{self.options}}
+              as |el|
+            >
+              <el.control @resultCountMessage={{resultCountMessage}} />
+            </form.element>
+          </BsForm>
+        </template>,
+      );
+      await clickTrigger();
+      assert
+        .dom('.ember-power-select-dropdown [role="status"]')
+        .hasText('2 Ergebnisse');
+    });
+
     test('it supports @searchMessageComponent', async function (this: Context, assert) {
       const self = this;
       this.set('options', []);
