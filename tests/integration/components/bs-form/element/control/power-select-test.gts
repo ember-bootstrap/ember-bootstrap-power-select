@@ -284,5 +284,63 @@ module(
       );
       assert.dom('[data-test-foo]').exists();
     });
+
+    test('it uses @label as accessible name', async function (this: Context, assert) {
+      const self = this;
+      await render(
+        <template>
+          <BsForm @model={{self.model}} as |form|>
+            <form.element
+              @controlComponent={{PowerSelectControl}}
+              @property="prop"
+              @label="My label"
+              @options={{self.options}}
+            />
+          </BsForm>
+        </template>,
+      );
+      assert.dom('.ember-power-select-trigger').hasAria('label', 'My label');
+    });
+
+    test('it prefers @ariaLabel over @label', async function (this: Context, assert) {
+      const self = this;
+      await render(
+        <template>
+          <BsForm @model={{self.model}} as |form|>
+            <form.element
+              @controlComponent={{PowerSelectControl}}
+              @property="prop"
+              @label="My label"
+              @options={{self.options}}
+              as |el|
+            >
+              <el.control @ariaLabel="Custom" />
+            </form.element>
+          </BsForm>
+        </template>,
+      );
+      assert.dom('.ember-power-select-trigger').hasAria('label', 'Custom');
+    });
+
+    test('it does not use @label as accessible name if @ariaLabelledBy is set', async function (this: Context, assert) {
+      const self = this;
+      await render(
+        <template>
+          <BsForm @model={{self.model}} as |form|>
+            <form.element
+              @controlComponent={{PowerSelectControl}}
+              @property="prop"
+              @label="My label"
+              @options={{self.options}}
+              as |el|
+            >
+              <el.control @ariaLabelledBy="custom" />
+            </form.element>
+          </BsForm>
+        </template>,
+      );
+      assert.dom('.ember-power-select-trigger').hasAria('labelledby', 'custom');
+      assert.dom('.ember-power-select-trigger').doesNotHaveAria('label');
+    });
   },
 );
