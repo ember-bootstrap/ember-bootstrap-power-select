@@ -103,3 +103,4 @@ jobs:
         run: pnpm install --no-lockfile
       - name: Run Tests
         run: pnpm test
+        env: ${{ matrix.env }}

@@ -11,6 +11,7 @@ forms.
 
 - Ember Power Select v9 or above
 - Ember Bootstrap v5 or above
+- Bootstrap 4 or 5
 - Ember.js v4.12 or above
 - Ember CLI v4.12 or above
 - Embroider or ember-auto-import v2
@@ -38,6 +39,15 @@ forms.
 
    .ember-power-select-trigger.form-select .ember-power-select-status-icon {
      display: none;
+   }
+   ```
+
+   With Bootstrap 4 the control uses the `.custom-select` class instead. Replace `.form-select` with `.custom-select` in
+   the snippet above. It has a fixed height, which must be reset if you use multiple selection:
+
+   ```css
+   .ember-power-select-trigger.custom-select {
+     height: auto;
    }
    ```
 

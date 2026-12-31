@@ -24,5 +24,17 @@ export default {
         },
       },
     },
+    {
+      name: 'bootstrap-4',
+      npm: {
+        devDependencies: {
+          bootstrap: '~4.6.2',
+        },
+      },
+      env: {
+        // Overrides the bootstrapVersion option of Ember Bootstrap.
+        BOOTSTRAPVERSION: '4',
+      },
+    },
   ],
 };

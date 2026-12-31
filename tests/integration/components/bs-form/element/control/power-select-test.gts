@@ -21,6 +21,11 @@ interface Context extends TestContext {
 
 const noop = () => {};
 
+// Set by the Bootstrap 4 scenario in .try.mjs. Not read from the config of Ember
+// Bootstrap on purpose, as the tests should notice if the control can't read it.
+const selectClass =
+  import.meta.env.BOOTSTRAPVERSION === '4' ? 'custom-select' : 'form-select';
+
 module(
   'Integration | Component | bs form/element/control/power select',
   function (hooks) {
@@ -509,7 +514,7 @@ module(
           </BsForm>
         </template>,
       );
-      assert.dom('.ember-power-select-trigger').hasClass('form-select');
+      assert.dom('.ember-power-select-trigger').hasClass(selectClass);
     });
 
     test('it keeps the class of a Bootstrap select if @triggerClass is set', async function (this: Context, assert) {
@@ -528,7 +533,7 @@ module(
           </BsForm>
         </template>,
       );
-      assert.dom('.ember-power-select-trigger').hasClass('form-select');
+      assert.dom('.ember-power-select-trigger').hasClass(selectClass);
       assert.dom('.ember-power-select-trigger').hasClass('custom');
     });
 
@@ -547,10 +552,10 @@ module(
       );
       assert
         .dom('.ember-power-select-trigger')
-        .doesNotHaveClass('form-select-sm');
+        .doesNotHaveClass(`${selectClass}-sm`);
       assert
         .dom('.ember-power-select-trigger')
-        .doesNotHaveClass('form-select-lg');
+        .doesNotHaveClass(`${selectClass}-lg`);
     });
 
     test('it supports small size', async function (this: Context, assert) {
@@ -567,7 +572,7 @@ module(
           </BsForm>
         </template>,
       );
-      assert.dom('.ember-power-select-trigger').hasClass('form-select-sm');
+      assert.dom('.ember-power-select-trigger').hasClass(`${selectClass}-sm`);
     });
 
     test('it supports large size', async function (this: Context, assert) {
@@ -584,7 +589,7 @@ module(
           </BsForm>
         </template>,
       );
-      assert.dom('.ember-power-select-trigger').hasClass('form-select-lg');
+      assert.dom('.ember-power-select-trigger').hasClass(`${selectClass}-lg`);
     });
   },
 );
