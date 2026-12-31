@@ -63,6 +63,7 @@ type ForwardedArgs =
   | 'searchPlaceholder'
   | 'selectedItemComponent'
   | 'tabindex'
+  | 'title'
   | 'triggerClass'
   | 'triggerComponent'
   | 'triggerId'
@@ -202,6 +203,7 @@ const PowerSelectControl: TOC<AnySignature> = <template>
       @selected={{@value}}
       @selectedItemComponent={{@selectedItemComponent}}
       @tabindex={{@tabindex}}
+      @title={{@title}}
       @triggerClass={{classNames
         SELECT_CLASS
         (sizeClass @size)
