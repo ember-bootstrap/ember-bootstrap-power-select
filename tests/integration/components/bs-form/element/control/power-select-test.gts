@@ -627,5 +627,55 @@ module(
       assert.dom('[data-test-custom]').hasText('foo');
       assert.dom('[data-test-custom]').hasClass('custom');
     });
+
+    test('it is not marked as required by default', async function (this: Context, assert) {
+      const self = this;
+      await render(
+        <template>
+          <BsForm @model={{self.model}} as |form|>
+            <form.element
+              @controlComponent={{PowerSelectControl}}
+              @property="prop"
+              @options={{self.options}}
+            />
+          </BsForm>
+        </template>,
+      );
+      assert.dom('.ember-power-select-trigger').doesNotHaveAria('required');
+    });
+
+    test('it is marked as required', async function (this: Context, assert) {
+      const self = this;
+      await render(
+        <template>
+          <BsForm @model={{self.model}} as |form|>
+            <form.element
+              @controlComponent={{PowerSelectControl}}
+              @property="prop"
+              @required={{true}}
+              @options={{self.options}}
+            />
+          </BsForm>
+        </template>,
+      );
+      assert.dom('.ember-power-select-trigger').hasAria('required', 'true');
+    });
+
+    test('it is not marked as required if @required is false', async function (this: Context, assert) {
+      const self = this;
+      await render(
+        <template>
+          <BsForm @model={{self.model}} as |form|>
+            <form.element
+              @controlComponent={{PowerSelectControl}}
+              @property="prop"
+              @required={{false}}
+              @options={{self.options}}
+            />
+          </BsForm>
+        </template>,
+      );
+      assert.dom('.ember-power-select-trigger').doesNotHaveAria('required');
+    });
   },
 );
