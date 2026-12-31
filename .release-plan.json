@@ -1,18 +1,34 @@
 {
   "solution": {
     "ember-bootstrap-power-select": {
-      "impact": "patch",
-      "oldVersion": "7.0.0",
-      "newVersion": "7.0.1",
+      "impact": "major",
+      "oldVersion": "7.0.1",
+      "newVersion": "8.0.0",
       "tagName": "latest",
       "constraints": [
         {
+          "impact": "major",
+          "reason": "Appears in changelog section :boom: Breaking Change"
+        },
+        {
+          "impact": "minor",
+          "reason": "Appears in changelog section :rocket: Enhancement"
+        },
+        {
           "impact": "patch",
           "reason": "Appears in changelog section :bug: Bug Fix"
+        },
+        {
+          "impact": "patch",
+          "reason": "Appears in changelog section :memo: Documentation"
+        },
+        {
+          "impact": "patch",
+          "reason": "Appears in changelog section :house: Internal"
         }
       ],
       "pkgJSONPath": "./package.json"
     }
   },
-  "description": "## Release (2026-12-29)\n\n* ember-bootstrap-power-select 7.0.1 (patch)\n\n#### :bug: Bug Fix\n* `ember-bootstrap-power-select`\n  * [#560](https://github.com/ember-bootstrap/ember-bootstrap-power-select/pull/560) Remove usage of undeclared `ensure-safe-component` helper ([@jelhan](https://github.com/jelhan))\n\n#### Committers: 1\n- Jeldrik Hanschke ([@jelhan](https://github.com/jelhan))\n"
+  "description": "## Release (2026-12-31)\n\n* ember-bootstrap-power-select 8.0.0 (major)\n\n#### :boom: Breaking Change\n* `ember-bootstrap-power-select`\n  * [#591](https://github.com/ember-bootstrap/ember-bootstrap-power-select/pull/591) Drop support for Ember Bootstrap < 6 ([@jelhan](https://github.com/jelhan))\n  * [#588](https://github.com/ember-bootstrap/ember-bootstrap-power-select/pull/588) Use custom-select class with Bootstrap 4 ([@jelhan](https://github.com/jelhan))\n  * [#586](https://github.com/ember-bootstrap/ember-bootstrap-power-select/pull/586) Set form-select class on trigger ([@jelhan](https://github.com/jelhan))\n  * [#585](https://github.com/ember-bootstrap/ember-bootstrap-power-select/pull/585) Reflect validation state on trigger element by setting appropriate CSS classes and ARIA attributes  ([@jelhan](https://github.com/jelhan))\n  * [#583](https://github.com/ember-bootstrap/ember-bootstrap-power-select/pull/583) Use id of form element for trigger ([@jelhan](https://github.com/jelhan))\n  * [#575](https://github.com/ember-bootstrap/ember-bootstrap-power-select/pull/575) Drop support for Ember Power Select < 9 ([@jelhan](https://github.com/jelhan))\n  * [#563](https://github.com/ember-bootstrap/ember-bootstrap-power-select/pull/563) Migrate to v2 addon ([@jelhan](https://github.com/jelhan))\n\n#### :rocket: Enhancement\n* `ember-bootstrap-power-select`\n  * [#597](https://github.com/ember-bootstrap/ember-bootstrap-power-select/pull/597) Support @rootEventType argument ([@jelhan](https://github.com/jelhan))\n  * [#596](https://github.com/ember-bootstrap/ember-bootstrap-power-select/pull/596) Support @resultCountMessage argument ([@jelhan](https://github.com/jelhan))\n  * [#595](https://github.com/ember-bootstrap/ember-bootstrap-power-select/pull/595) Support @destinationElement argument ([@jelhan](https://github.com/jelhan))\n  * [#594](https://github.com/ember-bootstrap/ember-bootstrap-power-select/pull/594) Support @title argument ([@jelhan](https://github.com/jelhan))\n  * [#593](https://github.com/ember-bootstrap/ember-bootstrap-power-select/pull/593) Support @ebdContentComponent, @ebdTriggerComponent, @noMatchesMessageComponent and @searchMessageComponent ([@jelhan](https://github.com/jelhan))\n  * [#592](https://github.com/ember-bootstrap/ember-bootstrap-power-select/pull/592) Support @required argument ([@jelhan](https://github.com/jelhan))\n  * [#587](https://github.com/ember-bootstrap/ember-bootstrap-power-select/pull/587) Support @size argument ([@jelhan](https://github.com/jelhan))\n  * [#584](https://github.com/ember-bootstrap/ember-bootstrap-power-select/pull/584) Use label of form element as fallback for accessible name ([@jelhan](https://github.com/jelhan))\n  * [#577](https://github.com/ember-bootstrap/ember-bootstrap-power-select/pull/577) Convert addon, tests and demo app to TypeScript ([@jelhan](https://github.com/jelhan))\n  * [#570](https://github.com/ember-bootstrap/ember-bootstrap-power-select/pull/570) Support @typeAheadOptionMatcher argument ([@jelhan](https://github.com/jelhan))\n\n#### :bug: Bug Fix\n* `ember-bootstrap-power-select`\n  * [#573](https://github.com/ember-bootstrap/ember-bootstrap-power-select/pull/573) Drop unused `@class` argument ([@jelhan](https://github.com/jelhan))\n\n#### :memo: Documentation\n* `ember-bootstrap-power-select`\n  * [#568](https://github.com/ember-bootstrap/ember-bootstrap-power-select/pull/568) Fix @optionLabelPath argument name in README ([@jelhan](https://github.com/jelhan))\n  * [#567](https://github.com/ember-bootstrap/ember-bootstrap-power-select/pull/567) Remove dropped PowerSelectMultipleControl from README ([@jelhan](https://github.com/jelhan))\n\n#### :house: Internal\n* `ember-bootstrap-power-select`\n  * [#590](https://github.com/ember-bootstrap/ember-bootstrap-power-select/pull/590) Add test for @powerSelectComponent argument ([@jelhan](https://github.com/jelhan))\n  * [#566](https://github.com/ember-bootstrap/ember-bootstrap-power-select/pull/566) Manage Node version through .node-version file ([@jelhan](https://github.com/jelhan))\n  * [#564](https://github.com/ember-bootstrap/ember-bootstrap-power-select/pull/564) Convert component and tests to template tags ([@jelhan](https://github.com/jelhan))\n\n#### Committers: 1\n- Jeldrik Hanschke ([@jelhan](https://github.com/jelhan))\n"
 }
