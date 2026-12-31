@@ -1,4 +1,5 @@
 import { get } from '@ember/helper';
+import { getConfig, macroCondition } from '@embroider/macros';
 import PowerSelectComponent, {
   type PowerSelectArgs,
   type PowerSelectSignature,
@@ -89,6 +90,13 @@ export interface PowerSelectControlSignature<
 // this widest signature. The generic one is restored on the default export.
 type AnySignature = PowerSelectControlSignature<unknown, boolean, unknown>;
 
+// Follows the Bootstrap version Ember Bootstrap is configured for.
+const SELECT_CLASS = macroCondition(
+  getConfig<{ isBS4?: boolean } | undefined>('ember-bootstrap')?.isBS4 ?? false,
+)
+  ? 'custom-select'
+  : 'form-select';
+
 // Same classes as set by the controls of Ember Bootstrap.
 function validationClass(validationType?: string | null): string | undefined {
   switch (validationType) {
@@ -104,7 +112,7 @@ function validationClass(validationType?: string | null): string | undefined {
 }
 
 function sizeClass(size?: 'sm' | 'lg'): string | undefined {
-  return size === 'sm' || size === 'lg' ? `form-select-${size}` : undefined;
+  return size === 'sm' || size === 'lg' ? `${SELECT_CLASS}-${size}` : undefined;
 }
 
 function ariaInvalid(validationType?: string | null): string | undefined {
@@ -184,7 +192,7 @@ const PowerSelectControl: TOC<AnySignature> = <template>
       @selectedItemComponent={{@selectedItemComponent}}
       @tabindex={{@tabindex}}
       @triggerClass={{classNames
-        "form-select"
+        SELECT_CLASS
         (sizeClass @size)
         @triggerClass
         (validationClass @validationType)

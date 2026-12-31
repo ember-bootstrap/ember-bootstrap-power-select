@@ -46,6 +46,7 @@
   },
   "dependencies": {
     "@embroider/addon-shim": "^1.11.0",
+    "@embroider/macros": "^1.21.4",
     "decorator-transforms": "^2.4.0"
   },
   "devDependencies": {
@@ -59,7 +60,6 @@
     "@embroider/addon-dev": "8.7.0",
     "@embroider/compat": "4.1.30",
     "@embroider/core": "4.6.11",
-    "@embroider/macros": "1.21.4",
     "@embroider/vite": "1.8.6",
     "@eslint/js": "10.0.1",
     "@glimmer/component": "2.2.1",
