@@ -78,7 +78,7 @@ export interface PowerSelectControlSignature<
     powerSelectComponent?: ComponentLike<
       PowerSelectSignature<T, IsMultiple, TExtra>
     >;
-    size?: string;
+    size?: 'sm' | 'lg';
     validationType?: 'error' | 'success' | 'warning' | null;
     value?: PowerSelectArgs<T, IsMultiple, TExtra>['selected'];
   };
@@ -103,7 +103,7 @@ function validationClass(validationType?: string | null): string | undefined {
   }
 }
 
-function sizeClass(size?: string): string | undefined {
+function sizeClass(size?: 'sm' | 'lg'): string | undefined {
   return size === 'sm' || size === 'lg' ? `form-select-${size}` : undefined;
 }
 
