@@ -1,0 +1,20 @@
+/**
+ * This tsconfig is not used for publishing.
+ * It's only for type checking and the local editing experience.
+ */
+{
+  "extends": "@ember/library-tsconfig",
+  "include": ["src/**/*", "demo-app/**/*", "tests/**/*", "types/**/*"],
+  "compilerOptions": {
+    "noEmit": true,
+    "declaration": false,
+    "declarationMap": false,
+    "emitDeclarationOnly": false,
+    "types": [
+      "ember-source/types",
+      "@glint/ember-tsc/types",
+      "qunit-dom",
+      "vite/client"
+    ]
+  }
+}

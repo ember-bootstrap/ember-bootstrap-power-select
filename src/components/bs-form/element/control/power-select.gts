@@ -1,0 +1,182 @@
+import { get } from '@ember/helper';
+import PowerSelectComponent, {
+  type PowerSelectArgs,
+  type PowerSelectSignature,
+} from 'ember-power-select/components/power-select';
+import type { TOC } from '@ember/component/template-only';
+import type { ComponentLike } from '@glint/template';
+
+// Must match the arguments passed to `<PowerSelect>` below. `@selected` is
+// missing on purpose: it is set from `@value`, which Ember Bootstrap provides.
+type ForwardedArgs =
+  | 'afterOptionsComponent'
+  | 'allowClear'
+  | 'animationEnabled'
+  | 'ariaDescribedBy'
+  | 'ariaInvalid'
+  | 'ariaLabel'
+  | 'ariaLabelledBy'
+  | 'beforeOptionsComponent'
+  | 'buildSelection'
+  | 'calculatePosition'
+  | 'closeOnSelect'
+  | 'defaultHighlighted'
+  | 'destination'
+  | 'disabled'
+  | 'dropdownClass'
+  | 'eventType'
+  | 'extra'
+  | 'groupComponent'
+  | 'highlightOnHover'
+  | 'horizontalPosition'
+  | 'initiallyOpened'
+  | 'loadingMessage'
+  | 'matcher'
+  | 'matchTriggerWidth'
+  | 'multiple'
+  | 'noMatchesMessage'
+  | 'onBlur'
+  | 'onChange'
+  | 'onClose'
+  | 'onFocus'
+  | 'onInput'
+  | 'onKeydown'
+  | 'onOpen'
+  | 'options'
+  | 'optionsComponent'
+  | 'placeholder'
+  | 'placeholderComponent'
+  | 'preventScroll'
+  | 'registerAPI'
+  | 'renderInPlace'
+  | 'scrollTo'
+  | 'search'
+  | 'searchEnabled'
+  | 'searchFieldPosition'
+  | 'searchField'
+  | 'searchMessage'
+  | 'searchPlaceholder'
+  | 'selectedItemComponent'
+  | 'tabindex'
+  | 'triggerClass'
+  | 'triggerComponent'
+  | 'triggerId'
+  | 'triggerRole'
+  | 'typeAheadOptionMatcher'
+  | 'verticalPosition';
+
+export interface PowerSelectControlSignature<
+  T = unknown,
+  IsMultiple extends boolean = false,
+  TExtra = undefined,
+> {
+  Element: PowerSelectSignature<T, IsMultiple, TExtra>['Element'];
+  Args: Pick<PowerSelectArgs<T, IsMultiple, TExtra>, ForwardedArgs> & {
+    optionLabelPath?: string;
+    powerSelectComponent?: ComponentLike<
+      PowerSelectSignature<T, IsMultiple, TExtra>
+    >;
+    value?: PowerSelectArgs<T, IsMultiple, TExtra>['selected'];
+  };
+  Blocks: PowerSelectSignature<T, IsMultiple, TExtra>['Blocks'];
+}
+
+// A template-only component can not be generic. The template is checked against
+// this widest signature. The generic one is restored on the default export.
+type AnySignature = PowerSelectControlSignature<unknown, boolean, unknown>;
+
+const DefaultPowerSelect = PowerSelectComponent as unknown as ComponentLike<
+  PowerSelectSignature<unknown, boolean, unknown>
+>;
+
+const PowerSelectControl: TOC<AnySignature> = <template>
+  {{#let
+    (if @powerSelectComponent @powerSelectComponent DefaultPowerSelect)
+    as |PowerSelect|
+  }}
+    <PowerSelect
+      @afterOptionsComponent={{@afterOptionsComponent}}
+      @allowClear={{@allowClear}}
+      @animationEnabled={{@animationEnabled}}
+      @ariaDescribedBy={{@ariaDescribedBy}}
+      @ariaInvalid={{@ariaInvalid}}
+      @ariaLabel={{@ariaLabel}}
+      @ariaLabelledBy={{@ariaLabelledBy}}
+      @beforeOptionsComponent={{@beforeOptionsComponent}}
+      @buildSelection={{@buildSelection}}
+      @calculatePosition={{@calculatePosition}}
+      @closeOnSelect={{@closeOnSelect}}
+      @defaultHighlighted={{@defaultHighlighted}}
+      @destination={{@destination}}
+      @disabled={{@disabled}}
+      @dropdownClass={{@dropdownClass}}
+      @eventType={{@eventType}}
+      @extra={{@extra}}
+      @groupComponent={{@groupComponent}}
+      @highlightOnHover={{@highlightOnHover}}
+      @horizontalPosition={{@horizontalPosition}}
+      @initiallyOpened={{@initiallyOpened}}
+      @loadingMessage={{@loadingMessage}}
+      @matcher={{@matcher}}
+      @matchTriggerWidth={{@matchTriggerWidth}}
+      @multiple={{@multiple}}
+      @noMatchesMessage={{@noMatchesMessage}}
+      @onBlur={{@onBlur}}
+      @onChange={{@onChange}}
+      @onClose={{@onClose}}
+      @onFocus={{@onFocus}}
+      @onInput={{@onInput}}
+      @onKeydown={{@onKeydown}}
+      @onOpen={{@onOpen}}
+      @options={{@options}}
+      @optionsComponent={{@optionsComponent}}
+      @placeholder={{@placeholder}}
+      @placeholderComponent={{@placeholderComponent}}
+      @preventScroll={{@preventScroll}}
+      @registerAPI={{@registerAPI}}
+      @renderInPlace={{@renderInPlace}}
+      @scrollTo={{@scrollTo}}
+      @search={{@search}}
+      @searchEnabled={{@searchEnabled}}
+      @searchFieldPosition={{@searchFieldPosition}}
+      @searchField={{if
+        (has-block)
+        @searchField
+        (if @searchField @searchField @optionLabelPath)
+      }}
+      @searchMessage={{@searchMessage}}
+      @searchPlaceholder={{@searchPlaceholder}}
+      @selected={{@value}}
+      @selectedItemComponent={{@selectedItemComponent}}
+      @tabindex={{@tabindex}}
+      @triggerClass={{@triggerClass}}
+      @triggerComponent={{@triggerComponent}}
+      @triggerId={{@triggerId}}
+      @triggerRole={{@triggerRole}}
+      @typeAheadOptionMatcher={{@typeAheadOptionMatcher}}
+      @verticalPosition={{@verticalPosition}}
+      ...attributes
+      as |item select|
+    >
+      {{#if (has-block)}}
+        {{yield item select}}
+      {{else}}
+        {{#if @optionLabelPath}}
+          {{! @glint-expect-error: type of the property is not known }}
+          {{get item @optionLabelPath}}
+        {{else}}
+          {{! @glint-expect-error: options without a label path are rendered as is }}
+          {{item}}
+        {{/if}}
+      {{/if}}
+    </PowerSelect>
+  {{/let}}
+</template>;
+
+export default PowerSelectControl as unknown as abstract new <
+  T,
+  IsMultiple extends boolean = false,
+  TExtra = undefined,
+>() => InstanceType<
+  ComponentLike<PowerSelectControlSignature<T, IsMultiple, TExtra>>
+>;
