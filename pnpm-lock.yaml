@@ -118,8 +118,8 @@ importers:
         specifier: 10.17.0
         version: 10.17.0(supports-color@11.0.0)
       eslint-config-prettier:
-        specifier: 10.2.0
-        version: 10.2.0(eslint@10.17.0(supports-color@11.0.0))
+        specifier: 10.3.0
+        version: 10.3.0(eslint@10.17.0(supports-color@11.0.0))
       eslint-plugin-ember:
         specifier: 13.12.0
         version: 13.12.0(@babel/eslint-parser@7.29.20(@babel/core@7.29.21(supports-color@11.0.0))(eslint@10.17.0(supports-color@11.0.0)))(@typescript-eslint/parser@8.79.0(eslint@10.17.0(supports-color@11.0.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint@10.17.0(supports-color@11.0.0))(typescript@6.0.3)
@@ -3638,8 +3638,8 @@ packages:
     peerDependencies:
       eslint: '>=6.0.0'
 
-  eslint-config-prettier@10.2.0:
-    resolution: {integrity: sha512-cHIX3FC55lfB6ZTW6Gim/z4/y5kXu+GMGvlU8TJ6QzZFMs3M4SPiUvTx1jp8F7lE/hPv0pXAB3J7AcBo/DINvA==}
+  eslint-config-prettier@10.3.0:
+    resolution: {integrity: sha512-eJ3JpQvSw06A4l9S+W+XrOV7ZvDRACHJHibU232CvdU++1dZ5LlbSwi6zbsajrloLpF8TX4uxCTIskIRVeKClQ==}
     hasBin: true
     peerDependencies:
       eslint: '>=7.0.0'
@@ -11061,7 +11061,7 @@ snapshots:
       eslint: 10.17.0(supports-color@11.0.0)
       semver: 7.8.6
 
-  eslint-config-prettier@10.2.0(eslint@10.17.0(supports-color@11.0.0)):
+  eslint-config-prettier@10.3.0(eslint@10.17.0(supports-color@11.0.0)):
     dependencies:
       eslint: 10.17.0(supports-color@11.0.0)
 
