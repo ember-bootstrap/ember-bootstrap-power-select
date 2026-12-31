@@ -73,6 +73,7 @@ export interface PowerSelectControlSignature<
   Element: PowerSelectSignature<T, IsMultiple, TExtra>['Element'];
   Args: Pick<PowerSelectArgs<T, IsMultiple, TExtra>, ForwardedArgs> & {
     id?: string;
+    label?: string;
     optionLabelPath?: string;
     powerSelectComponent?: ComponentLike<
       PowerSelectSignature<T, IsMultiple, TExtra>
@@ -101,7 +102,7 @@ const PowerSelectControl: TOC<AnySignature> = <template>
       @animationEnabled={{@animationEnabled}}
       @ariaDescribedBy={{@ariaDescribedBy}}
       @ariaInvalid={{@ariaInvalid}}
-      @ariaLabel={{@ariaLabel}}
+      @ariaLabel={{if @ariaLabel @ariaLabel (unless @ariaLabelledBy @label)}}
       @ariaLabelledBy={{@ariaLabelledBy}}
       @beforeOptionsComponent={{@beforeOptionsComponent}}
       @buildSelection={{@buildSelection}}
