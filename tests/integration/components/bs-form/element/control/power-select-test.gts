@@ -285,6 +285,45 @@ module(
       assert.dom('[data-test-foo]').exists();
     });
 
+    test('it uses the id referenced by the label', async function (this: Context, assert) {
+      const self = this;
+      await render(
+        <template>
+          <BsForm @model={{self.model}} as |form|>
+            <form.element
+              @controlComponent={{PowerSelectControl}}
+              @property="prop"
+              @label="My label"
+              @options={{self.options}}
+            />
+          </BsForm>
+        </template>,
+      );
+      const id = find('label')!.getAttribute('for')!;
+      assert.ok(id);
+      assert.dom('.ember-power-select-trigger').hasAttribute('id', id);
+    });
+
+    test('it prefers @triggerId over the id of the form element', async function (this: Context, assert) {
+      const self = this;
+      await render(
+        <template>
+          <BsForm @model={{self.model}} as |form|>
+            <form.element
+              @controlComponent={{PowerSelectControl}}
+              @property="prop"
+              @label="My label"
+              @options={{self.options}}
+              as |el|
+            >
+              <el.control @triggerId="custom" />
+            </form.element>
+          </BsForm>
+        </template>,
+      );
+      assert.dom('.ember-power-select-trigger').hasAttribute('id', 'custom');
+    });
+
     test('it uses @label as accessible name', async function (this: Context, assert) {
       const self = this;
       await render(
