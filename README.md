@@ -10,7 +10,7 @@ forms.
 ## Compatibility
 
 - Ember Power Select v9 or above
-- Ember Bootstrap v5 or above
+- Ember Bootstrap v6 or above
 - Bootstrap 4 or 5
 - Ember.js v4.12 or above
 - Ember CLI v4.12 or above

@@ -102,7 +102,7 @@
   },
   "peerDependencies": {
     "@glint/template": ">= 1.0.0",
-    "ember-bootstrap": ">=5",
+    "ember-bootstrap": ">= 6",
     "ember-power-select": ">= 9",
     "ember-source": ">= 4.12"
   },
