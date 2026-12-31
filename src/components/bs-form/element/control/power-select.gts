@@ -25,6 +25,8 @@ type ForwardedArgs =
   | 'destination'
   | 'disabled'
   | 'dropdownClass'
+  | 'ebdContentComponent'
+  | 'ebdTriggerComponent'
   | 'eventType'
   | 'extra'
   | 'groupComponent'
@@ -36,6 +38,7 @@ type ForwardedArgs =
   | 'matchTriggerWidth'
   | 'multiple'
   | 'noMatchesMessage'
+  | 'noMatchesMessageComponent'
   | 'onBlur'
   | 'onChange'
   | 'onClose'
@@ -56,6 +59,7 @@ type ForwardedArgs =
   | 'searchFieldPosition'
   | 'searchField'
   | 'searchMessage'
+  | 'searchMessageComponent'
   | 'searchPlaceholder'
   | 'selectedItemComponent'
   | 'tabindex'
@@ -153,6 +157,8 @@ const PowerSelectControl: TOC<AnySignature> = <template>
       @destination={{@destination}}
       @disabled={{@disabled}}
       @dropdownClass={{@dropdownClass}}
+      @ebdContentComponent={{@ebdContentComponent}}
+      @ebdTriggerComponent={{@ebdTriggerComponent}}
       @eventType={{@eventType}}
       @extra={{@extra}}
       @groupComponent={{@groupComponent}}
@@ -164,6 +170,7 @@ const PowerSelectControl: TOC<AnySignature> = <template>
       @matchTriggerWidth={{@matchTriggerWidth}}
       @multiple={{@multiple}}
       @noMatchesMessage={{@noMatchesMessage}}
+      @noMatchesMessageComponent={{@noMatchesMessageComponent}}
       @onBlur={{@onBlur}}
       @onChange={{@onChange}}
       @onClose={{@onClose}}
@@ -190,6 +197,7 @@ const PowerSelectControl: TOC<AnySignature> = <template>
         (if @searchField @searchField @optionLabelPath)
       }}
       @searchMessage={{@searchMessage}}
+      @searchMessageComponent={{@searchMessageComponent}}
       @searchPlaceholder={{@searchPlaceholder}}
       @selected={{@value}}
       @selectedItemComponent={{@selectedItemComponent}}
