@@ -20,6 +20,8 @@ declare module 'ember-bootstrap/components/bs-form' {
     Args: {
       controlComponent?: ComponentLike<ControlSignature>;
       controlType?: string;
+      customError?: string;
+      customWarning?: string;
       label?: string;
       optionLabelPath?: string;
       options?: readonly unknown[];
