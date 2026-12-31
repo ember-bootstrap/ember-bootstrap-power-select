@@ -722,6 +722,30 @@ module(
       assert.dom('.ember-power-select-trigger').doesNotHaveAria('required');
     });
 
+    test('it supports @destinationElement', async function (this: Context, assert) {
+      const self = this;
+      const destinationElement = document.createElement('div');
+      document.querySelector('#ember-testing')!.append(destinationElement);
+      await render(
+        <template>
+          <BsForm @model={{self.model}} as |form|>
+            <form.element
+              @controlComponent={{PowerSelectControl}}
+              @property="prop"
+              @options={{self.options}}
+              as |el|
+            >
+              <el.control @destinationElement={{destinationElement}} />
+            </form.element>
+          </BsForm>
+        </template>,
+      );
+      await clickTrigger();
+      assert
+        .dom('.ember-power-select-option', destinationElement)
+        .exists({ count: 2 });
+    });
+
     test('it supports @ebdTriggerComponent', async function (this: Context, assert) {
       const self = this;
       await render(
