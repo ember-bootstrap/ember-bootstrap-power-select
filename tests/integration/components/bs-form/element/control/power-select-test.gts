@@ -19,6 +19,8 @@ interface Context extends TestContext {
   typeAheadOptionMatcher: (option: string | undefined, term: string) => number;
 }
 
+const noop = () => {};
+
 module(
   'Integration | Component | bs form/element/control/power select',
   function (hooks) {
@@ -380,6 +382,118 @@ module(
       );
       assert.dom('.ember-power-select-trigger').hasAria('labelledby', 'custom');
       assert.dom('.ember-power-select-trigger').doesNotHaveAria('label');
+    });
+
+    test('it does not set a validation state by default', async function (this: Context, assert) {
+      const self = this;
+      await render(
+        <template>
+          <BsForm @model={{self.model}} as |form|>
+            <form.element
+              @controlComponent={{PowerSelectControl}}
+              @property="prop"
+              @options={{self.options}}
+            />
+          </BsForm>
+        </template>,
+      );
+      assert.dom('.ember-power-select-trigger').doesNotHaveClass('is-invalid');
+      assert.dom('.ember-power-select-trigger').doesNotHaveClass('is-valid');
+      assert.dom('.ember-power-select-trigger').doesNotHaveClass('is-warning');
+      assert.dom('.ember-power-select-trigger').doesNotHaveAria('invalid');
+    });
+
+    test('it reflects an error', async function (this: Context, assert) {
+      const self = this;
+      await render(
+        <template>
+          <BsForm @model={{self.model}} as |form|>
+            <form.element
+              @controlComponent={{PowerSelectControl}}
+              @property="prop"
+              @customError="broken"
+              @options={{self.options}}
+            />
+          </BsForm>
+        </template>,
+      );
+      assert.dom('.ember-power-select-trigger').hasClass('is-invalid');
+      assert.dom('.ember-power-select-trigger').hasAria('invalid', 'true');
+    });
+
+    test('it reflects a warning', async function (this: Context, assert) {
+      const self = this;
+      await render(
+        <template>
+          <BsForm @model={{self.model}} as |form|>
+            <form.element
+              @controlComponent={{PowerSelectControl}}
+              @property="prop"
+              @customWarning="careful"
+              @options={{self.options}}
+            />
+          </BsForm>
+        </template>,
+      );
+      assert.dom('.ember-power-select-trigger').hasClass('is-warning');
+      assert.dom('.ember-power-select-trigger').doesNotHaveAria('invalid');
+    });
+
+    test('it reflects a successful validation', async function (this: Context, assert) {
+      const self = this;
+      await render(
+        <template>
+          <PowerSelectControl
+            @value="foo"
+            @options={{self.options}}
+            @onChange={{noop}}
+            @validationType="success"
+          />
+        </template>,
+      );
+      assert.dom('.ember-power-select-trigger').hasClass('is-valid');
+      assert.dom('.ember-power-select-trigger').doesNotHaveAria('invalid');
+    });
+
+    test('it keeps @triggerClass if there is an error', async function (this: Context, assert) {
+      const self = this;
+      await render(
+        <template>
+          <BsForm @model={{self.model}} as |form|>
+            <form.element
+              @controlComponent={{PowerSelectControl}}
+              @property="prop"
+              @customError="broken"
+              @options={{self.options}}
+              as |el|
+            >
+              <el.control @triggerClass="custom" />
+            </form.element>
+          </BsForm>
+        </template>,
+      );
+      assert.dom('.ember-power-select-trigger').hasClass('custom');
+      assert.dom('.ember-power-select-trigger').hasClass('is-invalid');
+    });
+
+    test('it prefers @ariaInvalid over the validation state', async function (this: Context, assert) {
+      const self = this;
+      await render(
+        <template>
+          <BsForm @model={{self.model}} as |form|>
+            <form.element
+              @controlComponent={{PowerSelectControl}}
+              @property="prop"
+              @customError="broken"
+              @options={{self.options}}
+              as |el|
+            >
+              <el.control @ariaInvalid="false" />
+            </form.element>
+          </BsForm>
+        </template>,
+      );
+      assert.dom('.ember-power-select-trigger').hasAria('invalid', 'false');
     });
   },
 );

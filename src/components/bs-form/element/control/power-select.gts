@@ -78,6 +78,7 @@ export interface PowerSelectControlSignature<
     powerSelectComponent?: ComponentLike<
       PowerSelectSignature<T, IsMultiple, TExtra>
     >;
+    validationType?: 'error' | 'success' | 'warning' | null;
     value?: PowerSelectArgs<T, IsMultiple, TExtra>['selected'];
   };
   Blocks: PowerSelectSignature<T, IsMultiple, TExtra>['Blocks'];
@@ -86,6 +87,28 @@ export interface PowerSelectControlSignature<
 // A template-only component can not be generic. The template is checked against
 // this widest signature. The generic one is restored on the default export.
 type AnySignature = PowerSelectControlSignature<unknown, boolean, unknown>;
+
+// Same classes as set by the controls of Ember Bootstrap.
+function validationClass(validationType?: string | null): string | undefined {
+  switch (validationType) {
+    case 'error':
+      return 'is-invalid';
+    case 'success':
+      return 'is-valid';
+    case 'warning':
+      return 'is-warning';
+    default:
+      return undefined;
+  }
+}
+
+function ariaInvalid(validationType?: string | null): string | undefined {
+  return validationType === 'error' ? 'true' : undefined;
+}
+
+function classNames(...classes: (string | undefined)[]): string {
+  return classes.filter(Boolean).join(' ');
+}
 
 const DefaultPowerSelect = PowerSelectComponent as unknown as ComponentLike<
   PowerSelectSignature<unknown, boolean, unknown>
@@ -101,7 +124,11 @@ const PowerSelectControl: TOC<AnySignature> = <template>
       @allowClear={{@allowClear}}
       @animationEnabled={{@animationEnabled}}
       @ariaDescribedBy={{@ariaDescribedBy}}
-      @ariaInvalid={{@ariaInvalid}}
+      @ariaInvalid={{if
+        @ariaInvalid
+        @ariaInvalid
+        (ariaInvalid @validationType)
+      }}
       @ariaLabel={{if @ariaLabel @ariaLabel (unless @ariaLabelledBy @label)}}
       @ariaLabelledBy={{@ariaLabelledBy}}
       @beforeOptionsComponent={{@beforeOptionsComponent}}
@@ -151,7 +178,10 @@ const PowerSelectControl: TOC<AnySignature> = <template>
       @selected={{@value}}
       @selectedItemComponent={{@selectedItemComponent}}
       @tabindex={{@tabindex}}
-      @triggerClass={{@triggerClass}}
+      @triggerClass={{classNames
+        @triggerClass
+        (validationClass @validationType)
+      }}
       @triggerComponent={{@triggerComponent}}
       @triggerId={{if @triggerId @triggerId @id}}
       @triggerRole={{@triggerRole}}
