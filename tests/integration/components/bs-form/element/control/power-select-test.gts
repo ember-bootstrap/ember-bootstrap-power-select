@@ -531,5 +531,60 @@ module(
       assert.dom('.ember-power-select-trigger').hasClass('form-select');
       assert.dom('.ember-power-select-trigger').hasClass('custom');
     });
+
+    test('it does not set a size by default', async function (this: Context, assert) {
+      const self = this;
+      await render(
+        <template>
+          <BsForm @model={{self.model}} as |form|>
+            <form.element
+              @controlComponent={{PowerSelectControl}}
+              @property="prop"
+              @options={{self.options}}
+            />
+          </BsForm>
+        </template>,
+      );
+      assert
+        .dom('.ember-power-select-trigger')
+        .doesNotHaveClass('form-select-sm');
+      assert
+        .dom('.ember-power-select-trigger')
+        .doesNotHaveClass('form-select-lg');
+    });
+
+    test('it supports small size', async function (this: Context, assert) {
+      const self = this;
+      await render(
+        <template>
+          <BsForm @model={{self.model}} as |form|>
+            <form.element
+              @controlComponent={{PowerSelectControl}}
+              @property="prop"
+              @size="sm"
+              @options={{self.options}}
+            />
+          </BsForm>
+        </template>,
+      );
+      assert.dom('.ember-power-select-trigger').hasClass('form-select-sm');
+    });
+
+    test('it supports large size', async function (this: Context, assert) {
+      const self = this;
+      await render(
+        <template>
+          <BsForm @model={{self.model}} as |form|>
+            <form.element
+              @controlComponent={{PowerSelectControl}}
+              @property="prop"
+              @size="lg"
+              @options={{self.options}}
+            />
+          </BsForm>
+        </template>,
+      );
+      assert.dom('.ember-power-select-trigger').hasClass('form-select-lg');
+    });
   },
 );
