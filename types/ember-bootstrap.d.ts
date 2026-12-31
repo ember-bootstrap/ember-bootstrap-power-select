@@ -1,5 +1,5 @@
 // Local stand-in: ember-bootstrap does not publish types for BsForm.
-// Covers only what the tests use. Remove once upstream ships types.
+// Covers only what the tests and demo app use. Remove once upstream ships types.
 declare module 'ember-bootstrap/components/bs-form' {
   import Component from '@glimmer/component';
   import type { ComponentLike } from '@glint/template';
