@@ -11,6 +11,10 @@ import {
 import BsForm from 'ember-bootstrap/components/bs-form';
 import { clickTrigger } from 'ember-power-select/test-support/helpers';
 import type { PowerSelectSignature } from 'ember-power-select/components/power-select';
+import type { PowerSelectNoMatchesMessageSignature } from 'ember-power-select/components/power-select/no-matches-message';
+import type { PowerSelectSearchMessageSignature } from 'ember-power-select/components/power-select/search-message';
+import type { BasicDropdownContentSignature } from 'ember-basic-dropdown/components/basic-dropdown-content';
+import type { BasicDropdownTriggerSignature } from 'ember-basic-dropdown/components/basic-dropdown-trigger';
 import type { TOC } from '@ember/component/template-only';
 import { PowerSelectControl } from '#src/index.ts';
 
@@ -30,6 +34,25 @@ const CustomPowerSelect: TOC<PowerSelectSignature<unknown, boolean, unknown>> =
     <div data-test-custom class={{@triggerClass}} ...attributes>
       {{toText @selected}}
     </div>
+  </template>;
+
+const CustomDropdownTrigger: TOC<BasicDropdownTriggerSignature> = <template>
+  <div data-test-custom-trigger ...attributes>{{yield}}</div>
+</template>;
+
+const CustomDropdownContent: TOC<BasicDropdownContentSignature> = <template>
+  <div data-test-custom-content ...attributes>{{yield}}</div>
+</template>;
+
+const CustomSearchMessage: TOC<PowerSelectSearchMessageSignature> = <template>
+  <ul data-test-custom-search-message ...attributes><li
+    >{{@searchMessage}}</li></ul>
+</template>;
+
+const CustomNoMatchesMessage: TOC<PowerSelectNoMatchesMessageSignature> =
+  <template>
+    <ul data-test-custom-no-matches-message ...attributes><li
+      >{{@noMatchesMessage}}</li></ul>
   </template>;
 
 // Set by the Bootstrap 4 scenario in .try.mjs. Not read from the config of Ember
@@ -676,6 +699,98 @@ module(
         </template>,
       );
       assert.dom('.ember-power-select-trigger').doesNotHaveAria('required');
+    });
+
+    test('it supports @ebdTriggerComponent', async function (this: Context, assert) {
+      const self = this;
+      await render(
+        <template>
+          <BsForm @model={{self.model}} as |form|>
+            <form.element
+              @controlComponent={{PowerSelectControl}}
+              @property="prop"
+              @options={{self.options}}
+              as |el|
+            >
+              <el.control @ebdTriggerComponent={{CustomDropdownTrigger}} />
+            </form.element>
+          </BsForm>
+        </template>,
+      );
+      assert.dom('[data-test-custom-trigger]').hasText('foo');
+    });
+
+    test('it supports @ebdContentComponent', async function (this: Context, assert) {
+      const self = this;
+      await render(
+        <template>
+          <BsForm @model={{self.model}} as |form|>
+            <form.element
+              @controlComponent={{PowerSelectControl}}
+              @property="prop"
+              @options={{self.options}}
+              as |el|
+            >
+              <el.control @ebdContentComponent={{CustomDropdownContent}} />
+            </form.element>
+          </BsForm>
+        </template>,
+      );
+      await clickTrigger();
+      assert
+        .dom('[data-test-custom-content] .ember-power-select-option')
+        .exists({ count: 2 });
+    });
+
+    test('it supports @searchMessageComponent', async function (this: Context, assert) {
+      const self = this;
+      this.set('options', []);
+      await render(
+        <template>
+          <BsForm @model={{self.model}} as |form|>
+            <form.element
+              @controlComponent={{PowerSelectControl}}
+              @property="prop"
+              @options={{self.options}}
+              as |el|
+            >
+              <el.control
+                @search={{noop}}
+                @searchMessage="Type something"
+                @searchMessageComponent={{CustomSearchMessage}}
+              />
+            </form.element>
+          </BsForm>
+        </template>,
+      );
+      await clickTrigger();
+      assert.dom('[data-test-custom-search-message]').hasText('Type something');
+    });
+
+    test('it supports @noMatchesMessageComponent', async function (this: Context, assert) {
+      const self = this;
+      this.set('options', []);
+      await render(
+        <template>
+          <BsForm @model={{self.model}} as |form|>
+            <form.element
+              @controlComponent={{PowerSelectControl}}
+              @property="prop"
+              @options={{self.options}}
+              as |el|
+            >
+              <el.control
+                @noMatchesMessage="Nothing found"
+                @noMatchesMessageComponent={{CustomNoMatchesMessage}}
+              />
+            </form.element>
+          </BsForm>
+        </template>,
+      );
+      await clickTrigger();
+      assert
+        .dom('[data-test-custom-no-matches-message]')
+        .hasText('Nothing found');
     });
   },
 );
