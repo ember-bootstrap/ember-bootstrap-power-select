@@ -23,6 +23,7 @@ type ForwardedArgs =
   | 'closeOnSelect'
   | 'defaultHighlighted'
   | 'destination'
+  | 'destinationElement'
   | 'disabled'
   | 'dropdownClass'
   | 'ebdContentComponent'
@@ -156,6 +157,7 @@ const PowerSelectControl: TOC<AnySignature> = <template>
       @closeOnSelect={{@closeOnSelect}}
       @defaultHighlighted={{@defaultHighlighted}}
       @destination={{@destination}}
+      @destinationElement={{@destinationElement}}
       @disabled={{@disabled}}
       @dropdownClass={{@dropdownClass}}
       @ebdContentComponent={{@ebdContentComponent}}
