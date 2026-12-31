@@ -26,3 +26,18 @@
     --ember-power-select-dropdown-border
   );
 }
+
+/* The arrow is provided by the .form-select class of Bootstrap. */
+.ember-power-select-trigger.form-select {
+  --ember-power-select-trigger-ltr-padding: 0 2.25rem 0 0;
+  --ember-power-select-clear-btn-margin: 2.25rem;
+}
+
+.ember-power-select-trigger.form-select.is-invalid,
+.ember-power-select-trigger.form-select.is-valid {
+  --ember-power-select-clear-btn-margin: 4.125rem;
+}
+
+.ember-power-select-trigger.form-select .ember-power-select-status-icon {
+  display: none;
+}
