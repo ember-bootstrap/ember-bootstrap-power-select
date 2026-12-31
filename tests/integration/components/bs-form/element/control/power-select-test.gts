@@ -10,6 +10,8 @@ import {
 } from '@ember/test-helpers';
 import BsForm from 'ember-bootstrap/components/bs-form';
 import { clickTrigger } from 'ember-power-select/test-support/helpers';
+import type { PowerSelectSignature } from 'ember-power-select/components/power-select';
+import type { TOC } from '@ember/component/template-only';
 import { PowerSelectControl } from '#src/index.ts';
 
 interface Context extends TestContext {
@@ -20,6 +22,15 @@ interface Context extends TestContext {
 }
 
 const noop = () => {};
+
+const toText = (value: unknown) => String(value);
+
+const CustomPowerSelect: TOC<PowerSelectSignature<unknown, boolean, unknown>> =
+  <template>
+    <div data-test-custom class={{@triggerClass}} ...attributes>
+      {{toText @selected}}
+    </div>
+  </template>;
 
 // Set by the Bootstrap 4 scenario in .try.mjs. Not read from the config of Ember
 // Bootstrap on purpose, as the tests should notice if the control can't read it.
@@ -590,6 +601,31 @@ module(
         </template>,
       );
       assert.dom('.ember-power-select-trigger').hasClass(`${selectClass}-lg`);
+    });
+
+    test('it renders @powerSelectComponent instead of the default one', async function (this: Context, assert) {
+      const self = this;
+      await render(
+        <template>
+          <BsForm @model={{self.model}} as |form|>
+            <form.element
+              @controlComponent={{PowerSelectControl}}
+              @property="prop"
+              @options={{self.options}}
+              as |el|
+            >
+              <el.control
+                @powerSelectComponent={{CustomPowerSelect}}
+                @triggerClass="custom"
+              />
+            </form.element>
+          </BsForm>
+        </template>,
+      );
+      assert.dom('.ember-power-select-trigger').doesNotExist();
+      assert.dom('[data-test-custom]').exists({ count: 1 });
+      assert.dom('[data-test-custom]').hasText('foo');
+      assert.dom('[data-test-custom]').hasClass('custom');
     });
   },
 );
