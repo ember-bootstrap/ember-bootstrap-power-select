@@ -626,6 +626,27 @@ module(
       assert.dom('.ember-power-select-trigger').hasClass(`${selectClass}-lg`);
     });
 
+    test('it supports @title', async function (this: Context, assert) {
+      const self = this;
+      await render(
+        <template>
+          <BsForm @model={{self.model}} as |form|>
+            <form.element
+              @controlComponent={{PowerSelectControl}}
+              @property="prop"
+              @options={{self.options}}
+              as |el|
+            >
+              <el.control @title="Select an option" />
+            </form.element>
+          </BsForm>
+        </template>,
+      );
+      assert
+        .dom('.ember-power-select-trigger')
+        .hasAttribute('title', 'Select an option');
+    });
+
     test('it renders @powerSelectComponent instead of the default one', async function (this: Context, assert) {
       const self = this;
       await render(
