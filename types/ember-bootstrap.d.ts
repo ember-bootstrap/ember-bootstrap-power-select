@@ -26,6 +26,7 @@ declare module 'ember-bootstrap/components/bs-form' {
       optionLabelPath?: string;
       options?: readonly unknown[];
       property?: string;
+      size?: string;
     };
     Blocks: {
       default: [

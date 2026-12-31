@@ -78,6 +78,7 @@ export interface PowerSelectControlSignature<
     powerSelectComponent?: ComponentLike<
       PowerSelectSignature<T, IsMultiple, TExtra>
     >;
+    size?: string;
     validationType?: 'error' | 'success' | 'warning' | null;
     value?: PowerSelectArgs<T, IsMultiple, TExtra>['selected'];
   };
@@ -100,6 +101,10 @@ function validationClass(validationType?: string | null): string | undefined {
     default:
       return undefined;
   }
+}
+
+function sizeClass(size?: string): string | undefined {
+  return size === 'sm' || size === 'lg' ? `form-select-${size}` : undefined;
 }
 
 function ariaInvalid(validationType?: string | null): string | undefined {
@@ -180,6 +185,7 @@ const PowerSelectControl: TOC<AnySignature> = <template>
       @tabindex={{@tabindex}}
       @triggerClass={{classNames
         "form-select"
+        (sizeClass @size)
         @triggerClass
         (validationClass @validationType)
       }}
