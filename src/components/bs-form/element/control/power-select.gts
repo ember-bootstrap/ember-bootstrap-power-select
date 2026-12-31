@@ -79,6 +79,7 @@ export interface PowerSelectControlSignature<
     powerSelectComponent?: ComponentLike<
       PowerSelectSignature<T, IsMultiple, TExtra>
     >;
+    required?: boolean;
     size?: 'sm' | 'lg';
     validationType?: 'error' | 'success' | 'warning' | null;
     value?: PowerSelectArgs<T, IsMultiple, TExtra>['selected'];
@@ -177,6 +178,8 @@ const PowerSelectControl: TOC<AnySignature> = <template>
       @preventScroll={{@preventScroll}}
       @registerAPI={{@registerAPI}}
       @renderInPlace={{@renderInPlace}}
+      {{! Rendered as aria-required, which needs the string "true". }}
+      @required={{if @required "true"}}
       @scrollTo={{@scrollTo}}
       @search={{@search}}
       @searchEnabled={{@searchEnabled}}
