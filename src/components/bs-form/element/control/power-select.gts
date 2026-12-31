@@ -54,6 +54,7 @@ type ForwardedArgs =
   | 'preventScroll'
   | 'registerAPI'
   | 'renderInPlace'
+  | 'resultCountMessage'
   | 'scrollTo'
   | 'search'
   | 'searchEnabled'
@@ -188,6 +189,7 @@ const PowerSelectControl: TOC<AnySignature> = <template>
       @preventScroll={{@preventScroll}}
       @registerAPI={{@registerAPI}}
       @renderInPlace={{@renderInPlace}}
+      @resultCountMessage={{@resultCountMessage}}
       {{! Rendered as aria-required, which needs the string "true". }}
       @required={{if @required "true"}}
       @scrollTo={{@scrollTo}}
