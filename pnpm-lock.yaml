@@ -91,8 +91,8 @@ importers:
         specifier: 6.7.0
         version: 6.7.0(@babel/core@7.29.21(supports-color@11.0.0))(@glimmer/component@2.2.1)(@glimmer/tracking@1.1.2)(@glint/template@1.11.2)(ember-modifier@4.3.0(@babel/core@7.29.21(supports-color@11.0.0)))(ember-source@6.12.1(@glimmer/component@2.2.1)(rsvp@4.8.5)(supports-color@11.0.0))(supports-color@11.0.0)
       ember-cli:
-        specifier: 7.4.0
-        version: 7.4.0(@babel/core@7.29.21(supports-color@11.0.0))(@types/node@26.6.6)(debug@4.4.3(supports-color@11.0.0))(ejs@3.1.10)(handlebars@4.7.10)(supports-color@11.0.0)(underscore@1.13.8)
+        specifier: 7.5.0
+        version: 7.5.0(@babel/core@7.29.21(supports-color@11.0.0))(@types/node@26.6.6)(debug@4.4.3(supports-color@11.0.0))(ejs@3.1.10)(handlebars@4.7.10)(supports-color@11.0.0)(underscore@1.13.8)
       ember-concurrency:
         specifier: 5.3.1
         version: 5.3.1(@glint/template@1.11.2)
@@ -127,17 +127,17 @@ importers:
         specifier: 4.20.5
         version: 4.20.5(@typescript-eslint/parser@8.79.0(eslint@9.39.5(supports-color@11.0.0))(supports-color@11.0.0)(typescript@6.0.3))(@typescript-eslint/utils@8.79.0(eslint@9.39.5(supports-color@11.0.0))(supports-color@11.0.0)(typescript@6.0.3))(eslint@9.39.5(supports-color@11.0.0))(supports-color@11.0.0)
       eslint-plugin-n:
-        specifier: 18.5.0
-        version: 18.5.0(eslint@9.39.5(supports-color@11.0.0))(typescript@6.0.3)
+        specifier: 18.6.0
+        version: 18.6.0(eslint@9.39.5(supports-color@11.0.0))(typescript@6.0.3)
       globals:
-        specifier: 17.14.0
-        version: 17.14.0
+        specifier: 17.15.1
+        version: 17.15.1
       prettier:
-        specifier: 3.9.10
-        version: 3.9.10
+        specifier: 3.10.3
+        version: 3.10.3
       prettier-plugin-ember-template-tag:
         specifier: 2.1.9
-        version: 2.1.9(prettier@3.9.10)
+        version: 2.1.9(prettier@3.10.3)
       publint:
         specifier: 0.3.25
         version: 0.3.25
@@ -994,14 +994,14 @@ packages:
   '@ember-tooling/blueprint-model@0.7.1':
     resolution: {integrity: sha512-UqibAm7MWkSNdAnBfq2i36jaQpUjCvhdcRFiT+oWWXer5WgaoYFVJ+kHs5Ux2i42kCWjsztercepOEm+BhOyQw==}
 
-  '@ember-tooling/classic-build-addon-blueprint@7.4.0':
-    resolution: {integrity: sha512-dEIz+/OIQeFCyOFS9knfY2izkfMuo+Gnw9YQ14jKHqX1phC05yWxvh/EJhNX9YaEnGPY7nuVjfpCg+Ykv9MBVg==}
+  '@ember-tooling/classic-build-addon-blueprint@7.5.0':
+    resolution: {integrity: sha512-cEvs6YKdd1kxhECYiR7SOJprE0ZibAhy/AN/yvNJlZZBDfCpwTGDzxv3a2VQulwx3uUn8UCqvIvP0AaO0tPCnw==}
 
-  '@ember-tooling/classic-build-app-blueprint@7.4.0':
-    resolution: {integrity: sha512-qe+dlF4gJE0Dk/MS4aEUjauAG7hT7+qev6lPES4V+0tUFFKn0+GGWAN4Lx/QtNJ8HhFBjz/juSxVvVJnH07QSA==}
+  '@ember-tooling/classic-build-app-blueprint@7.5.0':
+    resolution: {integrity: sha512-0Z4UQitHiWN/oD5jEMzDINyZzH8dcZuKwE4WZfABzIwdiq0qppULYDuhayLsztRukzXlWH7Ut44nBAfwRrj2cg==}
 
-  '@ember/app-blueprint@7.4.1':
-    resolution: {integrity: sha512-wwEdPUuCb9j1CsfWynWG7RGMxOfaCbC8KVjJyvcDY+EeDC2JcSFtE5ftJlSInv8fv4M0SjZYacGG7oJK3cLXYw==}
+  '@ember/app-blueprint@7.5.1':
+    resolution: {integrity: sha512-CkkTdaJUYROBlL+fw+RTcxGVSigGWVziMU13iL/lTa5cO4yFe2CfY3mc0WwzP6CFMnKvy4ZqvSgmwh/mp+FF3Q==}
 
   '@ember/edition-utils@1.2.0':
     resolution: {integrity: sha512-VmVq/8saCaPdesQmftPqbFtxJWrzxNGSQ+e8x8LLe3Hjm36pJ04Q8LeORGZkAeOhldoUX9seLGmSaHeXkIqoog==}
@@ -2792,8 +2792,8 @@ packages:
     resolution: {integrity: sha512-TQMmc3w+5AxjpL8iIiwebF73dRDF4fBIieAqGn9RGCWaEVwQ6Fb2cGe31Yns0RRIzii5goJ1Y7xbMwo1TxMplw==}
     engines: {node: '>= 20.19.0'}
 
-  ci-info@4.4.0:
-    resolution: {integrity: sha512-77PSwercCZU2Fc4sX94eF8k8Pxte6JAwL4/ICZLFjJLqegs7kCuAsqqj/70NQF6TvDpgFjkubQB2FW2ZZddvQg==}
+  ci-info@4.5.0:
+    resolution: {integrity: sha512-d1uM8k5UZEyPza1n/MG3ko8nKupKN0KJpFsipgPcgaCCvV+IqIfJ+NzTjetlLM+UcXZx3+cLrNr76+eAO7G1Mw==}
     engines: {node: '>=8'}
 
   cjs-module-lexer@2.3.0:
@@ -3380,8 +3380,8 @@ packages:
     resolution: {integrity: sha512-rk7GY+FmLn/2e22HsZs0Ycrz8HQ1W3Fv+2TFOuEFW9optnDXDgkntPBIl6gact/LHsfBM5RKbM3dHsIIeLgl0Q==}
     engines: {node: 10.* || >= 12.*}
 
-  ember-cli@7.4.0:
-    resolution: {integrity: sha512-jTZtUvft2zytEosy0mb0hOead7W4UZ6TcWuHR0hrvI/XHG847qcqKPFGzpUZ+PH712wjTkE1l6T7v6w6UR8GQQ==}
+  ember-cli@7.5.0:
+    resolution: {integrity: sha512-YqF30YpCT4ke6Ad1TDY4wWookKaIIOYlkF8Ic74/0RKZYJT+yQR5oMCoX85Mos0XAC4NLyiYOZYX92CEFSkezQ==}
     engines: {node: '>= 22.22.0'}
     hasBin: true
 
@@ -3653,8 +3653,8 @@ packages:
       eslint-import-resolver-node:
         optional: true
 
-  eslint-plugin-n@18.5.0:
-    resolution: {integrity: sha512-M7uF6MTN/An+AXqvyIbXq7npJIZOkd5eKo8iMMvWrcDVNyZVdA6TF2lw01aKQfCEidRfpnR78GhAjZorlXNHiw==}
+  eslint-plugin-n@18.6.0:
+    resolution: {integrity: sha512-/UcgYfzZhQ6E/b/j4B9gMt6PotgTrF9lT/qMYnPzXYax5UR127J60I1BoF1R1Oa0Kq7LGhY0JUEm93JucJIbWA==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
     peerDependencies:
       eslint: '>=8.57.1'
@@ -4141,8 +4141,8 @@ packages:
     resolution: {integrity: sha512-7ACyT3wmyp3I61S4fG682L0VA2RGD9otkqGJIwNUMF1SWUombIIk+af1unuDYgMm082aHYwD+mzJvv9Iu8dsgg==}
     engines: {node: '>=18'}
 
-  globals@17.14.0:
-    resolution: {integrity: sha512-UtdkTVyAJePQv0J2M9Xe4L0ruNSDV314XiIJsADI2Zf40bcdAonE/D/OhAU8AT99oij9mhLByb+NvA3QWZYgCg==}
+  globals@17.15.1:
+    resolution: {integrity: sha512-F38EYmQkyFjZRJYF47oJBW7OrGX7bwqDeMJVty5FjcsaP7yxt32w+cx+4unNrLBwfkGTiyDu1S+cHj+/ZL+7gQ==}
     engines: {node: '>=18'}
 
   globalthis@1.0.4:
@@ -4976,8 +4976,8 @@ packages:
     resolution: {integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==}
     engines: {node: 18 || 20 || >=22}
 
-  minimatch@11.0.30:
-    resolution: {integrity: sha512-7jF/p7FDA/FuNluiP75H1ZBHTpJLQNAVOv4GLorK2Dua+jONERuMawbEJ3Za5UHmK4RxIe4Nth/44zpMQDD+uw==}
+  minimatch@11.0.31:
+    resolution: {integrity: sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==}
     engines: {node: 20 || >=22}
 
   minimatch@3.1.5:
@@ -5469,8 +5469,8 @@ packages:
     engines: {node: '>=10.13.0'}
     hasBin: true
 
-  prettier@3.9.10:
-    resolution: {integrity: sha512-skGHTH1Yb9QvaTC4hWnRTzEYtCpApF0UMBPz+t/0ZPzP8ihefo/btKd+QA7pUE0fEwA1SbS/NmhyEcstdXOIdA==}
+  prettier@3.10.3:
+    resolution: {integrity: sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA==}
     engines: {node: '>=14'}
     hasBin: true
 
@@ -7808,7 +7808,7 @@ snapshots:
     dependencies:
       babel-remove-types: 2.0.0(supports-color@11.0.0)
       chalk: 5.6.2
-      content-tag: 4.2.1
+      content-tag: 4.3.0
       core-object: 3.1.5
       diff: 8.0.4
       ember-cli-normalize-entity-name: 1.0.0(supports-color@11.0.0)
@@ -7828,7 +7828,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@ember-tooling/classic-build-addon-blueprint@7.4.0(supports-color@11.0.0)':
+  '@ember-tooling/classic-build-addon-blueprint@7.5.0(supports-color@11.0.0)':
     dependencies:
       '@ember-tooling/blueprint-model': 0.7.1(supports-color@11.0.0)
       chalk: 5.6.2
@@ -7842,7 +7842,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@ember-tooling/classic-build-app-blueprint@7.4.0(supports-color@11.0.0)':
+  '@ember-tooling/classic-build-app-blueprint@7.5.0(supports-color@11.0.0)':
     dependencies:
       '@ember-tooling/blueprint-model': 0.7.1(supports-color@11.0.0)
       chalk: 5.6.2
@@ -7850,7 +7850,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@ember/app-blueprint@7.4.1':
+  '@ember/app-blueprint@7.5.1':
     dependencies:
       ejs: 3.1.10
       ember-cli-string-utils: 1.1.0
@@ -8954,7 +8954,7 @@ snapshots:
       '@typescript-eslint/types': 8.79.0
       '@typescript-eslint/visitor-keys': 8.79.0
       debug: 4.4.3(supports-color@11.0.0)
-      minimatch: 11.0.30
+      minimatch: 11.0.31
       semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.1(typescript@6.0.3)
@@ -9391,7 +9391,7 @@ snapshots:
       '@babel/core': 7.29.21(supports-color@11.0.0)
       '@babel/plugin-syntax-decorators': 7.29.17(@babel/core@7.29.21(supports-color@11.0.0))
       '@babel/plugin-transform-typescript': 7.29.9(@babel/core@7.29.21(supports-color@11.0.0))(supports-color@11.0.0)
-      prettier: 3.9.10
+      prettier: 3.10.3
     transitivePeerDependencies:
       - supports-color
 
@@ -9861,7 +9861,7 @@ snapshots:
     dependencies:
       readdirp: 5.1.1
 
-  ci-info@4.4.0: {}
+  ci-info@4.5.0: {}
 
   cjs-module-lexer@2.3.0: {}
 
@@ -10480,13 +10480,13 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  ember-cli@7.4.0(@babel/core@7.29.21(supports-color@11.0.0))(@types/node@26.6.6)(debug@4.4.3(supports-color@11.0.0))(ejs@3.1.10)(handlebars@4.7.10)(supports-color@11.0.0)(underscore@1.13.8):
+  ember-cli@7.5.0(@babel/core@7.29.21(supports-color@11.0.0))(@types/node@26.6.6)(debug@4.4.3(supports-color@11.0.0))(ejs@3.1.10)(handlebars@4.7.10)(supports-color@11.0.0)(underscore@1.13.8):
     dependencies:
       '@ember-tooling/blueprint-blueprint': 0.3.0
       '@ember-tooling/blueprint-model': 0.7.1(supports-color@11.0.0)
-      '@ember-tooling/classic-build-addon-blueprint': 7.4.0(supports-color@11.0.0)
-      '@ember-tooling/classic-build-app-blueprint': 7.4.0(supports-color@11.0.0)
-      '@ember/app-blueprint': 7.4.1
+      '@ember-tooling/classic-build-addon-blueprint': 7.5.0(supports-color@11.0.0)
+      '@ember-tooling/classic-build-app-blueprint': 7.5.0(supports-color@11.0.0)
+      '@ember/app-blueprint': 7.5.1
       '@pnpm/find-workspace-dir': 1000.1.5
       babel-remove-types: 2.0.0(supports-color@11.0.0)
       broccoli: 4.0.0(supports-color@11.0.0)
@@ -10504,12 +10504,12 @@ snapshots:
       calculate-cache-key-for-tree: 2.0.0
       capture-exit: 2.0.0
       chalk: 5.6.2
-      ci-info: 4.4.0
+      ci-info: 4.5.0
       clean-base-url: 1.0.0
       compression: 1.8.2(supports-color@11.0.0)
       configstore: 8.0.0
       console-ui: 3.1.2
-      content-tag: 4.2.1
+      content-tag: 4.3.0
       core-object: 3.1.5
       dag-map: 2.0.2
       diff: 8.0.4
@@ -10993,7 +10993,7 @@ snapshots:
   eslint-compat-utils@0.5.1(eslint@9.39.5(supports-color@11.0.0)):
     dependencies:
       eslint: 9.39.5(supports-color@11.0.0)
-      semver: 7.8.5
+      semver: 7.8.6
 
   eslint-config-prettier@10.2.0(eslint@9.39.5(supports-color@11.0.0)):
     dependencies:
@@ -11059,7 +11059,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-plugin-n@18.5.0(eslint@9.39.5(supports-color@11.0.0))(typescript@6.0.3):
+  eslint-plugin-n@18.6.0(eslint@9.39.5(supports-color@11.0.0))(typescript@6.0.3):
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@9.39.5(supports-color@11.0.0))
       enhanced-resolve: 5.26.0
@@ -11070,7 +11070,7 @@ snapshots:
       globrex: 0.1.2
       ignore: 5.3.2
       js-yaml: 5.5.0
-      semver: 7.8.5
+      semver: 7.8.6
     optionalDependencies:
       typescript: 6.0.3
 
@@ -11714,7 +11714,7 @@ snapshots:
 
   globals@15.15.0: {}
 
-  globals@17.14.0: {}
+  globals@17.15.1: {}
 
   globalthis@1.0.4:
     dependencies:
@@ -12542,7 +12542,7 @@ snapshots:
     dependencies:
       brace-expansion: 5.0.12
 
-  minimatch@11.0.30:
+  minimatch@11.0.31:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.14
       brace-expansion: 5.1.6
@@ -12995,15 +12995,15 @@ snapshots:
 
   prelude-ls@1.2.1: {}
 
-  prettier-plugin-ember-template-tag@2.1.9(prettier@3.9.10):
+  prettier-plugin-ember-template-tag@2.1.9(prettier@3.10.3):
     dependencies:
       '@babel/traverse': 8.1.8
       content-tag: 4.3.0
-      prettier: 3.9.10
+      prettier: 3.10.3
 
   prettier@2.8.8: {}
 
-  prettier@3.9.10: {}
+  prettier@3.10.3: {}
 
   pretty-ms@9.3.1:
     dependencies:
