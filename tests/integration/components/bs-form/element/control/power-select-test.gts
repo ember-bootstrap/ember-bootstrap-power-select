@@ -495,5 +495,41 @@ module(
       );
       assert.dom('.ember-power-select-trigger').hasAria('invalid', 'false');
     });
+
+    test('it has the class of a Bootstrap select', async function (this: Context, assert) {
+      const self = this;
+      await render(
+        <template>
+          <BsForm @model={{self.model}} as |form|>
+            <form.element
+              @controlComponent={{PowerSelectControl}}
+              @property="prop"
+              @options={{self.options}}
+            />
+          </BsForm>
+        </template>,
+      );
+      assert.dom('.ember-power-select-trigger').hasClass('form-select');
+    });
+
+    test('it keeps the class of a Bootstrap select if @triggerClass is set', async function (this: Context, assert) {
+      const self = this;
+      await render(
+        <template>
+          <BsForm @model={{self.model}} as |form|>
+            <form.element
+              @controlComponent={{PowerSelectControl}}
+              @property="prop"
+              @options={{self.options}}
+              as |el|
+            >
+              <el.control @triggerClass="custom" />
+            </form.element>
+          </BsForm>
+        </template>,
+      );
+      assert.dom('.ember-power-select-trigger').hasClass('form-select');
+      assert.dom('.ember-power-select-trigger').hasClass('custom');
+    });
   },
 );

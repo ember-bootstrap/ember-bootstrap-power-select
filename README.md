@@ -22,6 +22,25 @@ forms.
    Please see [Ember Power Select documentation](https://ember-power-select.com/docs/installation)
    for details.
 
+   The control uses the `.form-select` class of Bootstrap, which brings its own arrow. Hide the one of Ember Power Select
+   and make room for the arrow and the validation icon of Bootstrap if your theme does not do so already:
+
+   ```css
+   .ember-power-select-trigger.form-select {
+     --ember-power-select-trigger-ltr-padding: 0 2.25rem 0 0;
+     --ember-power-select-clear-btn-margin: 2.25rem;
+   }
+
+   .ember-power-select-trigger.form-select.is-invalid,
+   .ember-power-select-trigger.form-select.is-valid {
+     --ember-power-select-clear-btn-margin: 4.125rem;
+   }
+
+   .ember-power-select-trigger.form-select .ember-power-select-status-icon {
+     display: none;
+   }
+   ```
+
 2. Install Ember Bootstrap Power Select
 
    ```bash

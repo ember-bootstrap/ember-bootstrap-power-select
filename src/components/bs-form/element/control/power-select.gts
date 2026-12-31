@@ -179,6 +179,7 @@ const PowerSelectControl: TOC<AnySignature> = <template>
       @selectedItemComponent={{@selectedItemComponent}}
       @tabindex={{@tabindex}}
       @triggerClass={{classNames
+        "form-select"
         @triggerClass
         (validationClass @validationType)
       }}
