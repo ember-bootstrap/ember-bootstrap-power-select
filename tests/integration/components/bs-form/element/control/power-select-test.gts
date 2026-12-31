@@ -7,6 +7,7 @@ import {
   findAll,
   triggerKeyEvent,
   type TestContext,
+  triggerEvent,
 } from '@ember/test-helpers';
 import BsForm from 'ember-bootstrap/components/bs-form';
 import { clickTrigger } from 'ember-power-select/test-support/helpers';
@@ -808,6 +809,32 @@ module(
       assert
         .dom('.ember-power-select-dropdown [role="status"]')
         .hasText('2 Ergebnisse');
+    });
+
+    test('it supports @rootEventType', async function (this: Context, assert) {
+      const self = this;
+      await render(
+        <template>
+          <button type="button" data-test-outside>Outside</button>
+          <BsForm @model={{self.model}} as |form|>
+            <form.element
+              @controlComponent={{PowerSelectControl}}
+              @property="prop"
+              @options={{self.options}}
+              as |el|
+            >
+              <el.control @rootEventType="click" />
+            </form.element>
+          </BsForm>
+        </template>,
+      );
+      await clickTrigger();
+      await triggerEvent('[data-test-outside]', 'mousedown');
+      assert
+        .dom('.ember-power-select-dropdown')
+        .exists('stays open on mousedown, which is the default event');
+      await click('[data-test-outside]');
+      assert.dom('.ember-power-select-dropdown').doesNotExist();
     });
 
     test('it supports @searchMessageComponent', async function (this: Context, assert) {

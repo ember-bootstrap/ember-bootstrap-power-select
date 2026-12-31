@@ -55,6 +55,7 @@ type ForwardedArgs =
   | 'registerAPI'
   | 'renderInPlace'
   | 'resultCountMessage'
+  | 'rootEventType'
   | 'scrollTo'
   | 'search'
   | 'searchEnabled'
@@ -192,6 +193,7 @@ const PowerSelectControl: TOC<AnySignature> = <template>
       @resultCountMessage={{@resultCountMessage}}
       {{! Rendered as aria-required, which needs the string "true". }}
       @required={{if @required "true"}}
+      @rootEventType={{@rootEventType}}
       @scrollTo={{@scrollTo}}
       @search={{@search}}
       @searchEnabled={{@searchEnabled}}
