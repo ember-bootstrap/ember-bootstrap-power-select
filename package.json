@@ -80,7 +80,7 @@
     "ember-page-title": "9.1.0",
     "ember-power-select": "9.0.7",
     "ember-qunit": "9.3.0",
-    "ember-source": "6.12.1",
+    "ember-source": "7.5.0",
     "ember-strict-application-resolver": "0.2.0",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
